@@ -1,0 +1,25 @@
+id,question_id,answer,current_token,distant_past,future_tokens,status
+E001,Q01,"A token can attend to itself and every earlier token but not future tokens.",yes,yes,no,correct
+E002,Q01,"All positions up to and including the current position are accessible.",yes,yes,no,correct
+E003,Q01,"The causal mask permits positions whose indices are less than or equal to the current index and excludes the rest.",yes,yes,no,correct
+E004,Q02,"Positions 1 and 4 are allowed but position 6 is not.",yes,yes,no,correct
+E005,Q03,"Positions 2 and 5 are accessible but position 7 is masked.",yes,yes,no,correct
+E006,Q02,"It can use both earlier context and its own position but cannot look ahead.",yes,yes,no,correct
+E007,Q01,"It can attend to itself but I am unsure about other positions.",yes,unknown,unknown,partial
+E008,Q01,"It can access every position in the sequence without restrictions.",yes,yes,yes,partial
+E009,Q01,"Future tokens are blocked but I do not know which other positions are accessible.",unknown,unknown,no,partial
+E010,Q02,"Position 1 is allowed. I am unsure about positions 4 and 6.",unknown,yes,unknown,partial
+E011,Q04,"Yes.",unknown,yes,unknown,partial
+E012,Q06,"No.",unknown,unknown,no,partial
+E013,Q01,"Only the immediately preceding token is accessible.",no,no,no,incorrect
+E014,Q01,"Tokens can attend exclusively to future positions.",no,no,yes,incorrect
+E015,Q01,"It can attend only to itself.",yes,no,no,incorrect
+E016,Q02,"Only position 6 is accessible.",no,no,yes,incorrect
+E017,Q04,"No.",unknown,no,unknown,incorrect
+E018,Q03,"Position 2 is inaccessible. Position 5 is allowed and position 7 is masked.",yes,no,no,incorrect
+E019,Q01,"I have no idea.",unknown,unknown,unknown,unsure
+E020,Q01,"I remember something about masking but cannot explain which positions are allowed.",unknown,unknown,unknown,unsure
+E021,Q02,"I do not know which positions are accessible.",unknown,unknown,unknown,unsure
+E022,Q03,"I would need a hint before answering.",unknown,unknown,unknown,unsure
+E023,Q05,"I am not sure.",unknown,unknown,unknown,unsure
+E024,Q06,"I cannot remember how causal masking works.",unknown,unknown,unknown,unsure

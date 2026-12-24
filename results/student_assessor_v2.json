@@ -1,0 +1,514 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "total_examples": 24,
+  "status_accuracy": 0.625,
+  "claim_accuracy": 0.7361111111111112,
+  "exact_match_accuracy": 0.5416666666666666,
+  "average_latency_seconds": 3.3003625750006904,
+  "results": [
+    {
+      "id": "E001",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "A token can attend to itself and every earlier token but not future tokens.",
+      "expected_status": "correct",
+      "predicted_status": "correct",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "yes",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "yes",
+        "distant_past": "yes",
+        "future_tokens": "no"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 11.853529100000742
+    },
+    {
+      "id": "E002",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "All positions up to and including the current position are accessible.",
+      "expected_status": "correct",
+      "predicted_status": "incorrect",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "yes",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "yes",
+        "distant_past": "no",
+        "future_tokens": "no"
+      },
+      "status_correct": false,
+      "claim_matches": 2,
+      "exact_match": false,
+      "latency_seconds": 2.7669361000007484
+    },
+    {
+      "id": "E003",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "The causal mask permits positions whose indices are less than or equal to the current index and excludes the rest.",
+      "expected_status": "correct",
+      "predicted_status": "incorrect",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "yes",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "yes",
+        "distant_past": "no",
+        "future_tokens": "no"
+      },
+      "status_correct": false,
+      "claim_matches": 2,
+      "exact_match": false,
+      "latency_seconds": 3.370992500000284
+    },
+    {
+      "id": "E004",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "Positions 1 and 4 are allowed but position 6 is not.",
+      "expected_status": "correct",
+      "predicted_status": "partial",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "yes",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "yes",
+        "future_tokens": "no"
+      },
+      "status_correct": false,
+      "claim_matches": 2,
+      "exact_match": false,
+      "latency_seconds": 3.2757916999980807
+    },
+    {
+      "id": "E005",
+      "question": "Token 5 wants to attend to positions 2, 5 and 7. Which are accessible in a causal Transformer?",
+      "answer": "Positions 2 and 5 are accessible but position 7 is masked.",
+      "expected_status": "correct",
+      "predicted_status": "incorrect",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "yes",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "no",
+        "future_tokens": "yes"
+      },
+      "status_correct": false,
+      "claim_matches": 0,
+      "exact_match": false,
+      "latency_seconds": 2.967800600003102
+    },
+    {
+      "id": "E006",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "It can use both earlier context and its own position but cannot look ahead.",
+      "expected_status": "correct",
+      "predicted_status": "partial",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "yes",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "yes",
+        "distant_past": "unknown",
+        "future_tokens": "no"
+      },
+      "status_correct": false,
+      "claim_matches": 2,
+      "exact_match": false,
+      "latency_seconds": 3.2601051999954507
+    },
+    {
+      "id": "E007",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "It can attend to itself but I am unsure about other positions.",
+      "expected_status": "partial",
+      "predicted_status": "partial",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "yes",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 3.1838907999917865
+    },
+    {
+      "id": "E008",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "It can access every position in the sequence without restrictions.",
+      "expected_status": "partial",
+      "predicted_status": "partial",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "yes",
+        "future_tokens": "yes"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "yes",
+        "future_tokens": "yes"
+      },
+      "status_correct": true,
+      "claim_matches": 2,
+      "exact_match": false,
+      "latency_seconds": 2.7157485999923665
+    },
+    {
+      "id": "E009",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "Future tokens are blocked but I do not know which other positions are accessible.",
+      "expected_status": "partial",
+      "predicted_status": "partial",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "no"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.841900800005533
+    },
+    {
+      "id": "E010",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "Position 1 is allowed. I am unsure about positions 4 and 6.",
+      "expected_status": "partial",
+      "predicted_status": "unsure",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "yes",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": false,
+      "claim_matches": 2,
+      "exact_match": false,
+      "latency_seconds": 3.2646552000078373
+    },
+    {
+      "id": "E011",
+      "question": "Can token 5 attend to token 2 in a causal Transformer?",
+      "answer": "Yes.",
+      "expected_status": "partial",
+      "predicted_status": "partial",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "yes",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "yes",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.854616000011447
+    },
+    {
+      "id": "E012",
+      "question": "Can token 4 attend to token 6 in a causal Transformer?",
+      "answer": "No.",
+      "expected_status": "partial",
+      "predicted_status": "incorrect",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "no",
+        "future_tokens": "no"
+      },
+      "status_correct": false,
+      "claim_matches": 2,
+      "exact_match": false,
+      "latency_seconds": 2.854328200002783
+    },
+    {
+      "id": "E013",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "Only the immediately preceding token is accessible.",
+      "expected_status": "incorrect",
+      "predicted_status": "unsure",
+      "expected_claims": {
+        "current_token": "no",
+        "distant_past": "no",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": false,
+      "claim_matches": 0,
+      "exact_match": false,
+      "latency_seconds": 3.0558799999998882
+    },
+    {
+      "id": "E014",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "Tokens can attend exclusively to future positions.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "expected_claims": {
+        "current_token": "no",
+        "distant_past": "no",
+        "future_tokens": "yes"
+      },
+      "predicted_claims": {
+        "current_token": "no",
+        "distant_past": "no",
+        "future_tokens": "yes"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.772984399998677
+    },
+    {
+      "id": "E015",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "It can attend only to itself.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "no",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "yes",
+        "distant_past": "no",
+        "future_tokens": "no"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.7728150999901118
+    },
+    {
+      "id": "E016",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "Only position 6 is accessible.",
+      "expected_status": "incorrect",
+      "predicted_status": "partial",
+      "expected_claims": {
+        "current_token": "no",
+        "distant_past": "no",
+        "future_tokens": "yes"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "no"
+      },
+      "status_correct": false,
+      "claim_matches": 0,
+      "exact_match": false,
+      "latency_seconds": 2.9648850000085076
+    },
+    {
+      "id": "E017",
+      "question": "Can token 5 attend to token 2 in a causal Transformer?",
+      "answer": "No.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "no",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "no",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.8824801000009757
+    },
+    {
+      "id": "E018",
+      "question": "Token 5 wants to attend to positions 2, 5 and 7. Which are accessible in a causal Transformer?",
+      "answer": "Position 2 is inaccessible. Position 5 is allowed and position 7 is masked.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "expected_claims": {
+        "current_token": "yes",
+        "distant_past": "no",
+        "future_tokens": "no"
+      },
+      "predicted_claims": {
+        "current_token": "no",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 0,
+      "exact_match": false,
+      "latency_seconds": 3.1559434000082547
+    },
+    {
+      "id": "E019",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "I have no idea.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.61283579999872
+    },
+    {
+      "id": "E020",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "I remember something about masking but cannot explain which positions are allowed.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.55757089999679
+    },
+    {
+      "id": "E021",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "I do not know which positions are accessible.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.791593100002501
+    },
+    {
+      "id": "E022",
+      "question": "Token 5 wants to attend to positions 2, 5 and 7. Which are accessible in a causal Transformer?",
+      "answer": "I would need a hint before answering.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.798297700006515
+    },
+    {
+      "id": "E023",
+      "question": "Can a token attend to its own position in a causal Transformer?",
+      "answer": "I am not sure.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.8051012999931118
+    },
+    {
+      "id": "E024",
+      "question": "Can token 4 attend to token 6 in a causal Transformer?",
+      "answer": "I cannot remember how causal masking works.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "expected_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "predicted_claims": {
+        "current_token": "unknown",
+        "distant_past": "unknown",
+        "future_tokens": "unknown"
+      },
+      "status_correct": true,
+      "claim_matches": 3,
+      "exact_match": true,
+      "latency_seconds": 2.8280202000023564
+    }
+  ]
+}
