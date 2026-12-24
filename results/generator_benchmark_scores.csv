@@ -1,0 +1,17 @@
+case_id,generator,factual,adherence,relevance,disclosure,clarity,total
+G001,llm,1,0,1,0,0,2
+G002,llm,1,0,0,0,0,1
+G003,llm,0,0,0,0,0,0
+G004,llm,1,0,1,0,1,3
+G005,llm,1,1,1,1,1,5
+G006,llm,1,1,1,1,1,5
+G007,llm,1,1,1,1,1,5
+G008,llm,1,1,1,1,1,5
+G001,template,1,1,1,1,1,5
+G002,template,1,1,1,1,1,5
+G003,template,1,1,1,1,1,5
+G004,template,1,1,0,1,1,4
+G005,template,1,1,1,1,1,5
+G006,template,1,1,1,1,1,5
+G007,template,1,1,1,1,1,5
+G008,template,1,1,1,1,1,5

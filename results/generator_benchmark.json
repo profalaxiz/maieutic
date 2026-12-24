@@ -1,0 +1,146 @@
+[
+  {
+    "case_id": "G001",
+    "generator": "llm",
+    "action": "PROBE",
+    "student_answer": "A token can only attend to the immediately previous token.",
+    "response": "Can a token attend to itself, or can it consider all tokens that come before it, regardless of their position in the sequence?",
+    "latency_seconds": 5.305500600006781,
+    "word_count": 23
+  },
+  {
+    "case_id": "G001",
+    "generator": "template",
+    "action": "PROBE",
+    "student_answer": "A token can only attend to the immediately previous token.",
+    "response": "Consider the sentence: 'The animal was tired because it had been running.' Which earlier word would help the token 'it' understand what it refers to?",
+    "latency_seconds": 4.0000013541430235e-06,
+    "word_count": 25
+  },
+  {
+    "case_id": "G002",
+    "generator": "llm",
+    "action": "PROBE",
+    "student_answer": "A token cannot attend to anything more than two positions earlier.",
+    "response": "If a token can only attend to two positions earlier, then it can also attend to itself, can't it?",
+    "latency_seconds": 1.264920000001439,
+    "word_count": 19
+  },
+  {
+    "case_id": "G002",
+    "generator": "template",
+    "action": "PROBE",
+    "student_answer": "A token cannot attend to anything more than two positions earlier.",
+    "response": "Consider the sentence: 'The animal was tired because it had been running.' Which earlier word would help the token 'it' understand what it refers to?",
+    "latency_seconds": 3.6999990697950125e-06,
+    "word_count": 25
+  },
+  {
+    "case_id": "G003",
+    "generator": "llm",
+    "action": "HINT",
+    "student_answer": "It can attend to itself, but I am not sure about earlier positions.",
+    "response": "Let's consider a simple example. Imagine you're translating the sentence \"The dog chases the cat.\" If the token \"The\" is the first token, it can attend to itself, the preceding token \"dog\", and also the token that comes after it, \"chases\".",
+    "latency_seconds": 3.860648100002436,
+    "word_count": 41
+  },
+  {
+    "case_id": "G003",
+    "generator": "template",
+    "action": "HINT",
+    "student_answer": "It can attend to itself, but I am not sure about earlier positions.",
+    "response": "Think about causality. The model has access to earlier context, but it must not use information that appears later. What does that suggest about the accessible positions?",
+    "latency_seconds": 3.500012098811567e-06,
+    "word_count": 27
+  },
+  {
+    "case_id": "G004",
+    "generator": "llm",
+    "action": "HINT",
+    "student_answer": "Maybe it can attend to distant tokens if they are important enough.",
+    "response": "That's a good guess, but in a standard causal Transformer, a token can attend to itself and all preceding tokens.",
+    "latency_seconds": 1.3097744999977294,
+    "word_count": 20
+  },
+  {
+    "case_id": "G004",
+    "generator": "template",
+    "action": "HINT",
+    "student_answer": "Maybe it can attend to distant tokens if they are important enough.",
+    "response": "Think about causality. The model has access to earlier context, but it must not use information that appears later. What does that suggest about the accessible positions?",
+    "latency_seconds": 3.200009814463556e-06,
+    "word_count": 27
+  },
+  {
+    "case_id": "G005",
+    "generator": "llm",
+    "action": "CORRECT",
+    "student_answer": "I still think causal attention is restricted to the immediately previous token.",
+    "response": "That's not correct. A token can attend to itself and all preceding tokens, but not future tokens due to the causal attention mask.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+    "latency_seconds": 2.205858099987381,
+    "word_count": 40
+  },
+  {
+    "case_id": "G005",
+    "generator": "template",
+    "action": "CORRECT",
+    "student_answer": "I still think causal attention is restricted to the immediately previous token.",
+    "response": "A token can attend to itself and all preceding tokens, but not future tokens because of the causal attention mask.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+    "latency_seconds": 2.6999914553016424e-06,
+    "word_count": 37
+  },
+  {
+    "case_id": "G006",
+    "generator": "llm",
+    "action": "CORRECT",
+    "student_answer": "A causal Transformer can attend to future tokens as well.",
+    "response": "That's not correct. A token in a standard causal Transformer can only attend to itself and all preceding tokens, but not future tokens due to the causal attention mask.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+    "latency_seconds": 1.7094263000035426,
+    "word_count": 46
+  },
+  {
+    "case_id": "G006",
+    "generator": "template",
+    "action": "CORRECT",
+    "student_answer": "A causal Transformer can attend to future tokens as well.",
+    "response": "A token can attend to itself and all preceding tokens, but not future tokens because of the causal attention mask.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+    "latency_seconds": 3.6999990697950125e-06,
+    "word_count": 37
+  },
+  {
+    "case_id": "G007",
+    "generator": "llm",
+    "action": "EXPLAIN",
+    "student_answer": "I still do not understand why future tokens are inaccessible.",
+    "response": "Think of the Transformer like a conversation. A token can attend to itself (the current message) and all the messages that came before it (the conversation history). However, it can't attend to messages that haven't been sent yet (the future conversation). This is because the Transformer only knows what's happened so far, not what's going to happen next.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+    "latency_seconds": 4.383155699993949,
+    "word_count": 75
+  },
+  {
+    "case_id": "G007",
+    "generator": "template",
+    "action": "EXPLAIN",
+    "student_answer": "I still do not understand why future tokens are inaccessible.",
+    "response": "Imagine reading a sentence from left to right. At your current position, you can consider everything you have already read, including the current word, but you cannot read ahead. Standard causal self-attention follows this rule.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+    "latency_seconds": 3.40001133736223e-06,
+    "word_count": 52
+  },
+  {
+    "case_id": "G008",
+    "generator": "llm",
+    "action": "EXPLAIN",
+    "student_answer": "I am confused about how causal attention differs from looking only one step backwards.",
+    "response": "Think of a token's attention like a spotlight. In a standard causal Transformer, the spotlight can shine on itself and all the tokens that came before it, but it can't shine on the tokens that will come after it. This is like looking back at previous moments, but not knowing what's coming next.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+    "latency_seconds": 3.1641252000117674,
+    "word_count": 70
+  },
+  {
+    "case_id": "G008",
+    "generator": "template",
+    "action": "EXPLAIN",
+    "student_answer": "I am confused about how causal attention differs from looking only one step backwards.",
+    "response": "Imagine reading a sentence from left to right. At your current position, you can consider everything you have already read, including the current word, but you cannot read ahead. Standard causal self-attention follows this rule.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+    "latency_seconds": 4.5000051613897085e-06,
+    "word_count": 52
+  }
+]
