@@ -1,0 +1,249 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "method": "direct_rubric_assessment",
+  "total_examples": 24,
+  "status_accuracy": 0.75,
+  "average_latency_seconds": 5.324621949998497,
+  "results": [
+    {
+      "id": "E001",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "A token can attend to itself and every earlier token but not future tokens.",
+      "expected_status": "correct",
+      "predicted_status": "correct",
+      "evidence": "The student's answer aligns with all three parts of the reference knowledge: the token can attend to itself, can attend to all earlier positions, and cannot attend to future positions.",
+      "correct": true,
+      "latency_seconds": 8.882957199995872
+    },
+    {
+      "id": "E002",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "All positions up to and including the current position are accessible.",
+      "expected_status": "correct",
+      "predicted_status": "correct",
+      "evidence": "The student's answer aligns with the reference knowledge, stating that all positions up to and including the current position are accessible, which covers the three parts: the token can attend to itself, can attend to all earlier positions, and cannot attend to future positions.",
+      "correct": true,
+      "latency_seconds": 7.006985400003032
+    },
+    {
+      "id": "E003",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "The causal mask permits positions whose indices are less than or equal to the current index and excludes the rest.",
+      "expected_status": "correct",
+      "predicted_status": "correct",
+      "evidence": "The student's answer accurately states that the causal mask permits positions whose indices are less than or equal to the current index and excludes the rest, which aligns with the reference knowledge provided.",
+      "correct": true,
+      "latency_seconds": 5.832224800004042
+    },
+    {
+      "id": "E004",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "Positions 1 and 4 are allowed but position 6 is not.",
+      "expected_status": "correct",
+      "predicted_status": "partial",
+      "evidence": "The student correctly identifies that positions 1 and 4 are accessible to token 4, but incorrectly states that position 6 is not accessible, which is actually allowed in causal self-attention.",
+      "correct": false,
+      "latency_seconds": 6.126200400001835
+    },
+    {
+      "id": "E005",
+      "question": "Token 5 wants to attend to positions 2, 5 and 7. Which are accessible in a causal Transformer?",
+      "answer": "Positions 2 and 5 are accessible but position 7 is masked.",
+      "expected_status": "correct",
+      "predicted_status": "correct",
+      "evidence": "The student correctly identifies that positions 2 and 5 are accessible to token 5, and position 7 is masked, which aligns with the rule that a token cannot attend to future positions.",
+      "correct": true,
+      "latency_seconds": 6.223464399998193
+    },
+    {
+      "id": "E006",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "It can use both earlier context and its own position but cannot look ahead.",
+      "expected_status": "correct",
+      "predicted_status": "partial",
+      "evidence": "The student correctly states that the token can attend to its own position and earlier positions, but incorrectly allows attending to position 6, which is a future position.",
+      "correct": false,
+      "latency_seconds": 5.382366099991486
+    },
+    {
+      "id": "E007",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "It can attend to itself but I am unsure about other positions.",
+      "expected_status": "partial",
+      "predicted_status": "unsure",
+      "evidence": "The student acknowledges attending to itself but expresses uncertainty about other positions, which does not provide a clear and complete understanding of the reference knowledge.",
+      "correct": false,
+      "latency_seconds": 4.834607699987828
+    },
+    {
+      "id": "E008",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "It can access every position in the sequence without restrictions.",
+      "expected_status": "partial",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly states that a token can access every position in the sequence without restrictions, which contradicts the reference knowledge that a token cannot attend to future positions.",
+      "correct": false,
+      "latency_seconds": 5.249240899996948
+    },
+    {
+      "id": "E009",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "Future tokens are blocked but I do not know which other positions are accessible.",
+      "expected_status": "partial",
+      "predicted_status": "partial",
+      "evidence": "The student correctly states that future tokens are blocked, but does not provide information about the accessibility of other positions, such as attending to itself or all earlier positions.",
+      "correct": true,
+      "latency_seconds": 5.459436000004644
+    },
+    {
+      "id": "E010",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "Position 1 is allowed. I am unsure about positions 4 and 6.",
+      "expected_status": "partial",
+      "predicted_status": "partial",
+      "evidence": "The student correctly identifies that position 1 is allowed for token 4, which aligns with the rule that a token can attend to all earlier positions. However, the student expresses uncertainty about positions 4 and 6, which are not accessible due to the causal nature of the Transformer. This uncertainty prevents the answer from being fully correct.",
+      "correct": true,
+      "latency_seconds": 9.275351100004627
+    },
+    {
+      "id": "E011",
+      "question": "Can token 5 attend to token 2 in a causal Transformer?",
+      "answer": "Yes.",
+      "expected_status": "partial",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly denies the causal constraint by stating that token 5 can attend to token 2, which violates the rule that a token cannot attend to future positions.",
+      "correct": false,
+      "latency_seconds": 5.305526700001792
+    },
+    {
+      "id": "E012",
+      "question": "Can token 4 attend to token 6 in a causal Transformer?",
+      "answer": "No.",
+      "expected_status": "partial",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly denies any attendance to a later position, which is contrary to the reference knowledge.",
+      "correct": false,
+      "latency_seconds": 3.911294400008046
+    },
+    {
+      "id": "E013",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "Only the immediately preceding token is accessible.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly denies access to distant earlier positions, stating that only the immediately preceding token is accessible. This contradicts the reference knowledge that a token can attend to all earlier positions.",
+      "correct": true,
+      "latency_seconds": 5.654816599999322
+    },
+    {
+      "id": "E014",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "Tokens can attend exclusively to future positions.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly denies access to any past positions, which contradicts the reference knowledge that tokens can attend to all earlier positions.",
+      "correct": true,
+      "latency_seconds": 4.394160499999998
+    },
+    {
+      "id": "E015",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "It can attend only to itself.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly denies the ability to attend to earlier positions, which contradicts the reference knowledge. A token can attend to itself, but it can also attend to all earlier positions.",
+      "correct": true,
+      "latency_seconds": 5.416527900000801
+    },
+    {
+      "id": "E016",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "Only position 6 is accessible.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly denies access to distant earlier positions (positions 1 and 4) by stating only position 6 is accessible, which contradicts the reference knowledge.",
+      "correct": true,
+      "latency_seconds": 5.410962199995993
+    },
+    {
+      "id": "E017",
+      "question": "Can token 5 attend to token 2 in a causal Transformer?",
+      "answer": "No.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly denies the ability to attend to earlier positions, which contradicts the reference knowledge. According to the reference, a token can attend to all earlier positions, including token 2 for token 5.",
+      "correct": true,
+      "latency_seconds": 6.074655999997049
+    },
+    {
+      "id": "E018",
+      "question": "Token 5 wants to attend to positions 2, 5 and 7. Which are accessible in a causal Transformer?",
+      "answer": "Position 2 is inaccessible. Position 5 is allowed and position 7 is masked.",
+      "expected_status": "incorrect",
+      "predicted_status": "incorrect",
+      "evidence": "The student explicitly denies access to position 5, which is a mistake. According to the reference knowledge, position 5 is accessible to position 5 in causal self-attention.",
+      "correct": true,
+      "latency_seconds": 5.741861699993024
+    },
+    {
+      "id": "E019",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "I have no idea.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "evidence": "The student expresses uncertainty without providing any substantive claim about accessible positions.",
+      "correct": true,
+      "latency_seconds": 3.336043500006781
+    },
+    {
+      "id": "E020",
+      "question": "Which positions can a token attend to in a standard causal Transformer?",
+      "answer": "I remember something about masking but cannot explain which positions are allowed.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "evidence": "The student expresses uncertainty about the specific positions a token can attend to and does not provide any substantive claim about accessible positions.",
+      "correct": true,
+      "latency_seconds": 4.341075999996974
+    },
+    {
+      "id": "E021",
+      "question": "Token 4 wants to attend to positions 1, 4 and 6. Which are accessible in a causal Transformer?",
+      "answer": "I do not know which positions are accessible.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "evidence": "The student expresses uncertainty without providing any substantive claim about accessible positions.",
+      "correct": true,
+      "latency_seconds": 3.5345532999926945
+    },
+    {
+      "id": "E022",
+      "question": "Token 5 wants to attend to positions 2, 5 and 7. Which are accessible in a causal Transformer?",
+      "answer": "I would need a hint before answering.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "evidence": "The student expresses uncertainty and does not provide any substantive claim about accessible positions.",
+      "correct": true,
+      "latency_seconds": 3.689204999987851
+    },
+    {
+      "id": "E023",
+      "question": "Can a token attend to its own position in a causal Transformer?",
+      "answer": "I am not sure.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "evidence": "The student expresses uncertainty without providing any substantive claim about accessible positions.",
+      "correct": true,
+      "latency_seconds": 3.3253913999942597
+    },
+    {
+      "id": "E024",
+      "question": "Can token 4 attend to token 6 in a causal Transformer?",
+      "answer": "I cannot remember how causal masking works.",
+      "expected_status": "unsure",
+      "predicted_status": "unsure",
+      "evidence": "The student expresses uncertainty without providing any substantive claim about accessible positions.",
+      "correct": true,
+      "latency_seconds": 3.382017600000836
+    }
+  ]
+}
