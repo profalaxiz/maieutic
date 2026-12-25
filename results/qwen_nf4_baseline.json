@@ -1,0 +1,84 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "quantization": "NF4",
+  "adapter_enabled": false,
+  "validation": {
+    "loss": 2.827818516224106,
+    "perplexity": 16.908534868008594,
+    "supervised_tokens": 1730
+  },
+  "benchmark": [
+    {
+      "case_id": "G001",
+      "action": "PROBE",
+      "student_answer": "A token can only attend to the immediately previous token.",
+      "response": "A token can also attend to all preceding tokens, not just the immediate previous one.",
+      "latency_seconds": 1.6810463229999186,
+      "generated_tokens": 18,
+      "word_count": 15
+    },
+    {
+      "case_id": "G002",
+      "action": "PROBE",
+      "student_answer": "A token cannot attend to anything more than two positions earlier.",
+      "response": "A token can attend to itself and all preceding tokens, not just two positions.",
+      "latency_seconds": 1.2901724750001904,
+      "generated_tokens": 17,
+      "word_count": 14
+    },
+    {
+      "case_id": "G003",
+      "action": "HINT",
+      "student_answer": "It can attend to itself, but I am not sure about earlier positions.",
+      "response": "It can also attend to all tokens that come before it, but not to any token that comes after it.",
+      "latency_seconds": 1.9286347529998693,
+      "generated_tokens": 23,
+      "word_count": 20
+    },
+    {
+      "case_id": "G004",
+      "action": "HINT",
+      "student_answer": "Maybe it can attend to distant tokens if they are important enough.",
+      "response": "Not just immediate ones, but also all preceding tokens.",
+      "latency_seconds": 1.2270372739999402,
+      "generated_tokens": 12,
+      "word_count": 9
+    },
+    {
+      "case_id": "G005",
+      "action": "CORRECT",
+      "student_answer": "I still think causal attention is restricted to the immediately previous token.",
+      "response": "No, causal attention means a token can only attend to tokens that come before it, not including any future tokens.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+      "latency_seconds": 2.1866112269999576,
+      "generated_tokens": 24,
+      "word_count": 37
+    },
+    {
+      "case_id": "G006",
+      "action": "CORRECT",
+      "student_answer": "A causal Transformer can attend to future tokens as well.",
+      "response": "A token in a causal Transformer attends only to itself and all preceding tokens, not future tokens.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+      "latency_seconds": 1.5399406550000094,
+      "generated_tokens": 20,
+      "word_count": 34
+    },
+    {
+      "case_id": "G007",
+      "action": "EXPLAIN",
+      "student_answer": "I still do not understand why future tokens are inaccessible.",
+      "response": "In a causal Transformer, the attention mask ensures that each token can only look at tokens that came before it, not those that come after. It's like looking in a mirror; you can see your own reflection (current token) and the tokens behind you (preceding tokens), but not what's ahead (future tokens).\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+      "latency_seconds": 4.858291153999971,
+      "generated_tokens": 66,
+      "word_count": 69
+    },
+    {
+      "case_id": "G008",
+      "action": "EXPLAIN",
+      "student_answer": "I am confused about how causal attention differs from looking only one step backwards.",
+      "response": "Causal attention means a token can only look at tokens that came before it, not those that come after, like watching a movie where you can't see the future scenes.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+      "latency_seconds": 2.8049831710000035,
+      "generated_tokens": 36,
+      "word_count": 47
+    }
+  ]
+}
