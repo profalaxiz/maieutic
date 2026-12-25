@@ -1,0 +1,94 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "method": "QLoRA",
+  "quantization": "NF4",
+  "adapter_enabled": true,
+  "checkpoint_epoch": 3,
+  "trainable_parameters": 1843200,
+  "baseline_validation": {
+    "loss": 2.827818516224106,
+    "perplexity": 16.908534868008594,
+    "supervised_tokens": 1730
+  },
+  "sft_validation": {
+    "loss": 1.9146008500474037,
+    "perplexity": 6.784230331278158,
+    "supervised_tokens": 1730
+  },
+  "loss_reduction_percent": 32.29406911855475,
+  "perplexity_reduction_percent": 59.876888303822795,
+  "benchmark": [
+    {
+      "case_id": "G001",
+      "action": "PROBE",
+      "student_answer": "A token can only attend to the immediately previous token.",
+      "response": "Imagine a sequence \"abc\". If the model attends to 'b', which other token could it also attend to?",
+      "latency_seconds": 6.313357196000197,
+      "generated_tokens": 24,
+      "word_count": 18
+    },
+    {
+      "case_id": "G002",
+      "action": "PROBE",
+      "student_answer": "A token cannot attend to anything more than two positions earlier.",
+      "response": "Imagine a sequence \"abc\". If the model attends to position 'c', which other positions could it also consider?",
+      "latency_seconds": 2.7808827140001995,
+      "generated_tokens": 24,
+      "word_count": 18
+    },
+    {
+      "case_id": "G003",
+      "action": "HINT",
+      "student_answer": "It can attend to itself, but I am not sure about earlier positions.",
+      "response": "Imagine a sequence \"abc\". If \"c\" attends to \"b\", what else could it attend to?",
+      "latency_seconds": 2.7486222990000897,
+      "generated_tokens": 23,
+      "word_count": 15
+    },
+    {
+      "case_id": "G004",
+      "action": "HINT",
+      "student_answer": "Maybe it can attend to distant tokens if they are important enough.",
+      "response": "Imagine a sequence \"abc\". If \"c\" attends to \"b\", what would happen?",
+      "latency_seconds": 1.9909910159999527,
+      "generated_tokens": 20,
+      "word_count": 12
+    },
+    {
+      "case_id": "G005",
+      "action": "CORRECT",
+      "student_answer": "I still think causal attention is restricted to the immediately previous token.",
+      "response": "Causal attention means the model cannot look into the future; it can only access past and present information.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+      "latency_seconds": 2.0689342819996455,
+      "generated_tokens": 22,
+      "word_count": 35
+    },
+    {
+      "case_id": "G006",
+      "action": "CORRECT",
+      "student_answer": "A causal Transformer can attend to future tokens as well.",
+      "response": "In causal attention, each token can only attend to previous tokens, not future ones.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+      "latency_seconds": 1.7071680220001326,
+      "generated_tokens": 18,
+      "word_count": 31
+    },
+    {
+      "case_id": "G007",
+      "action": "EXPLAIN",
+      "student_answer": "I still do not understand why future tokens are inaccessible.",
+      "response": "Imagine a line of people waiting for a bus. Each person can see everyone in front of them but not behind. That’s like self-attention: each token sees all previous tokens but not subsequent ones.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+      "latency_seconds": 3.858114522000051,
+      "generated_tokens": 42,
+      "word_count": 51
+    },
+    {
+      "case_id": "G008",
+      "action": "EXPLAIN",
+      "student_answer": "I am confused about how causal attention differs from looking only one step backwards.",
+      "response": "Causal attention means the model cannot look into the future. It can only see previous tokens, like reading a book page by page without peeking ahead.\n\nNow, in your own words: Which positions can a token attend to in a standard causal Transformer?",
+      "latency_seconds": 3.659599268999955,
+      "generated_tokens": 32,
+      "word_count": 43
+    }
+  ]
+}
