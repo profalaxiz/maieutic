@@ -1,0 +1,81 @@
+=== Maieutic V3 ===
+Topic: Causal self-attention
+Generator: sft
+Model: maieutic:sft-v1
+Type /exit to end the conversation.
+
+Tutor [ASSESS]: Which positions can a token attend to in a standard causal Transformer?
+
+Student: I don't know. Maybe it depends on how important the other tokens are.
+
+[Student state]
+Assessment method: llm_rubric
+Status: unsure
+Last action: ASSESS
+Attempts: 1
+Difficulties: 1
+Hints: 0
+Verified: False
+Evidence: The student expresses uncertainty and does not provide any substantive claim about accessible positions.
+
+Tutor [HINT]: Consider a sequence of tokens: A B C D. If A attends, which positions could it look at?
+
+Student: If A is the very first token, I guess it can only look at itself—A—since there's nothing before it yet. I'm still not sure if it's allowed to peek at B, C, or D.
+
+[Student state]
+Assessment method: llm_rubric
+Status: partial
+Last action: HINT
+Attempts: 2
+Difficulties: 2
+Hints: 1
+Verified: False
+Evidence: The student correctly identifies that A can only look at itself (A) and does not mention looking at B, C, or D. However, the student expresses uncertainty about whether A can 'peek' at the subsequent tokens, which introduces an incorrect notion of future attention.
+
+Tutor [HINT]: What happens if A attends to a position that isn't itself? How would the model handle that?
+
+Student: Wait—if A tries to attend to B, C, or D, wouldn't the causal mask just block those spots out (like setting them to negative infinity) so they can't affect A? I'm still not totally sure if the model actually stops itfrom happening or just zeros out the weights after.
+
+[Student state]
+Assessment method: llm_rubric
+Status: partial
+Last action: HINT
+Attempts: 3
+Difficulties: 3
+Hints: 2
+Verified: False
+Evidence: The student correctly identifies that the causal mask would block future positions (B, C, D) from affecting A, but expresses uncertainty about whether the model stops the attention from happening or just zeros out the weights after. This shows some understanding but lacks clarity on the exact mechanism.
+
+Tutor [CORRECT]: A token can only attend to itself and all preceding tokens. The causal attention mask ensures that future positions are masked out, preventing self-attention to those positions.
+
+Now, in your own words: Which positions can a token attend to in a standard causal Transformer?
+
+Student: In my own words, a token can attend to itself and any earlier tokens in the sequence, while the causal mask blocks out everything after it so it can't use future information.
+
+[Student state]
+Assessment method: llm_rubric
+Status: correct
+Last action: CORRECT
+Attempts: 4
+Difficulties: 0
+Hints: 2
+Verified: False
+Evidence: The student's answer accurately reflects all three parts of the reference knowledge: the token can attend to itself, can attend to all earlier positions, and cannot attend to future positions.
+
+Tutor [VERIFY]: Token 4 wants to attend to positions [1, 4, 6]. Which positions are accessible in a standard causal Transformer?
+Enter comma-separated positions, or 'none' if none are accessible.
+
+Student: 1, 4
+
+[Student state]
+Assessment method: deterministic
+Status: correct
+Last action: VERIFY
+Attempts: 5
+Difficulties: 0
+Hints: 2
+Verified: True
+
+Tutor [ADVANCE]: Great work! You passed the verification question.
+
+Concept completed.

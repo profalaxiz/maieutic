@@ -1,0 +1,65 @@
+=== Maieutic V3 ===
+Topic: Causal self-attention
+Generator: sft
+Model: maieutic:sft-v1
+Type /exit to end the conversation.
+
+Tutor [ASSESS]: Which positions can a token attend to in a standard causal Transformer?
+
+Student: Only the immediately previous token.
+
+[Student state]
+Assessment method: llm_rubric
+Status: incorrect
+Last action: ASSESS
+Attempts: 1
+Difficulties: 1
+Hints: 0
+Verified: False
+Evidence: The student explicitly denies the ability to attend to all earlier positions, which is a key part of the reference knowledge. The student's answer only considers the immediately previous token, omitting the abilityto attend to itself and all earlier positions.
+
+Tutor [PROBE]: Imagine a sequence "A B C". If A attends to B, what would happen if B attended to A instead?
+
+Student: Wait—if A attends to B, wouldn't A be looking ahead into the future? That feels weird, because if B attends to A, B is just looking at the token right before it—which is what I thought it's supposed to do. I'm not sure how that changes whether C can look back at A, though.
+
+[Student state]
+Assessment method: llm_rubric
+Status: partial
+Last action: PROBE
+Attempts: 2
+Difficulties: 2
+Hints: 0
+Verified: False
+Evidence: The student acknowledges that B attending to A would not involve looking into the future, which is correct. However, the student does not explicitly address the rule that a token cannot attend to future positions, and the answer is somewhat uncertain and lacks clarity.
+
+Tutor [HINT]: Consider a sequence "A B C". If B attends to A, does that mean B can see A in its attention matrix? How would that affect C’s ability to attend to A?
+
+Student: Yeah, in B's row of the attention matrix, A would be unmasked so B can attend to it. As for C, I'm still not sure whether B seeing A changes anything for C—I'd guess C still only gets to look at B, its immediately previous token, unless the mask actually lets it reach further back.
+
+[Student state]
+Assessment method: llm_rubric
+Status: correct
+Last action: HINT
+Attempts: 3
+Difficulties: 0
+Hints: 1
+Verified: False
+Evidence: The student correctly states that B can attend to A, and that C can still only attend to its immediately previous token (B) unless the mask allows it to reach further back. This aligns with the reference knowledge provided.
+
+Tutor [VERIFY]: Token 4 wants to attend to positions [1, 4, 6]. Which positions are accessible in a standard causal Transformer?
+Enter comma-separated positions, or 'none' if none are accessible.
+
+Student: 1,4
+
+[Student state]
+Assessment method: deterministic
+Status: correct
+Last action: VERIFY
+Attempts: 4
+Difficulties: 0
+Hints: 1
+Verified: True
+
+Tutor [ADVANCE]: Great work! You passed the verification question.
+
+Concept completed.
