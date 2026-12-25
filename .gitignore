@@ -22,3 +22,11 @@ runs/
 *.safetensors
 *.pth
 *.pt
+
+models/
+checkpoints/
+*.safetensors
+
+maieutic_sft_run*.zip
+
+.ipynb_checkpoints/
