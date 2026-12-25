@@ -1,0 +1,52 @@
+case_id,dialogue_id,topic_id,misconception_id,action,baseline_factual,baseline_action_compliance,baseline_pedagogy,baseline_relevance,baseline_clarity,baseline_total,sft_factual,sft_action_compliance,sft_pedagogy,sft_relevance,sft_clarity,sft_total,delta,review_note
+D0002_M02,D0002,T01,M001,PROBE,1,0,0,1,1,3,1,1,1,1,1,5,2,SFT uses a concrete hypothetical split; baseline states the answer.
+D0003_M02,D0003,T01,M001,PROBE,1,0,0,1,1,3,1,1,0,1,1,4,1,SFT asks a hypothetical but cat/cats does not establish subword splitting.
+D0003_M04,D0003,T01,M001,HINT,0,0,0,1,1,2,1,0,1,1,1,4,2,Baseline endorses ignoring punctuation without justification; SFT gives useful split but asks two questions.
+D0003_M06,D0003,T01,M001,CORRECT,1,1,1,1,1,5,1,1,1,1,1,5,0,Both acknowledge valid subword tokenization.
+D0014_M02,D0014,T02,M007,PROBE,0,0,0,1,1,2,1,0,0,1,1,3,1,Baseline incorrectly contrasts random initialization with learned embeddings; SFT uses a leading question and conflates uniqueness with manual assignment.
+D0014_M04,D0014,T02,M007,HINT,1,0,0,1,1,3,1,0,0,1,1,3,0,Baseline reveals learned weights; SFT swaps embeddings but does not ask a guiding question or connect to learning.
+D0014_M06,D0014,T02,M007,CORRECT,1,1,1,1,1,5,1,1,1,1,1,5,0,Both correctly describe learned embedding parameters.
+D0015_M02,D0015,T02,M007,PROBE,1,0,0,1,1,3,1,1,0,1,1,4,1,SFT provides a scenario but initialization alone does not challenge manual assignment.
+D0015_M04,D0015,T02,M007,HINT,1,0,0,1,1,3,1,1,0,1,1,4,1,SFT asks about initialization rather than how training learns embeddings.
+D0015_M06,D0015,T02,M007,CORRECT,0,0,0,1,1,2,1,1,1,1,1,5,3,Baseline denies embeddings are weights; SFT identifies them as learned parameters.
+D0030_M02,D0030,T03,M015,PROBE,1,0,0,1,1,3,1,1,1,1,1,5,2,SFT tests a fixed input limit against extra positional embeddings.
+D0030_M04,D0030,T03,M015,HINT,0,0,0,1,1,2,1,1,0,1,1,4,2,Baseline endorses mistaken inference; SFT example is relevant but does not give a targeted clue about context limits.
+D0030_M06,D0030,T03,M015,CORRECT,1,1,1,1,1,5,0,1,0,1,1,3,-2,SFT overstates that context length cannot depend on positional embeddings and generalizes relative offsets.
+D0031_M02,D0031,T03,M015,PROBE,0,0,0,1,0,1,1,1,1,1,1,5,4,Baseline confuses context limits with seeing the future; SFT tests extrapolation.
+D0031_M04,D0031,T03,M015,CORRECT,1,1,1,1,1,5,1,1,1,1,1,5,0,Both explain limits introduced by architecture/training.
+D0031_M06,D0031,T03,M015,HINT,1,0,0,1,1,3,0,0,0,1,1,2,-1,SFT overgeneralizes mandatory chunking and gives no question; baseline gives away the conclusion.
+D0037_M02,D0037,T04,M019,PROBE,1,0,0,1,1,3,1,1,0,0,1,3,0,SFT discusses separate heads instead of softmax normalization.
+D0037_M04,D0037,T04,M019,HINT,1,0,0,1,1,3,1,1,1,1,1,5,2,SFT uses a numerical example and asks for the exponentials.
+D0037_M06,D0037,T04,M019,CORRECT,1,1,1,1,1,5,1,1,1,1,1,5,0,Both accurately clarify the normalized distribution.
+D0038_M02,D0038,T04,M019,PROBE,1,1,1,1,1,5,1,1,1,1,1,5,0,Both pose a counterexample; SFT uses equal scores.
+D0038_M04,D0038,T04,M019,HINT,1,0,1,1,1,4,1,0,1,1,1,4,0,Both pose two questions; SFT has a concrete example but exceeds one-question instruction.
+D0038_M06,D0038,T04,M019,EXPLAIN,0,0,0,1,1,2,0,0,0,1,1,2,0,Both imply a probabilistic selection rather than a weighted sum; neither gives a concrete analogy.
+D0049_M02,D0049,T05,M025,PROBE,1,0,0,1,1,3,1,1,1,1,1,5,2,SFT uses example of three heads and asks about combination.
+D0049_M04,D0049,T05,M025,HINT,1,0,0,1,1,3,1,1,0,0,0,2,-1,SFT question about positions across heads is vague and misses output combination.
+D0049_M06,D0049,T05,M025,CORRECT,1,1,1,1,1,5,0,1,0,1,1,3,-2,SFT implies one vector per example instead of one per token position.
+D0050_M02,D0050,T05,M025,PROBE,1,0,0,1,1,3,1,1,1,1,1,5,2,SFT gives a concrete three-head scenario without revealing combination.
+D0050_M04,D0050,T05,M025,HINT,1,0,0,1,1,3,1,1,0,1,0,3,0,SFT refers ambiguously to query/key vectors rather than head outputs.
+D0050_M06,D0050,T05,M025,EXPLAIN,1,0,1,1,1,4,1,0,1,1,1,4,0,Both explain concatenate/project but no analogy or example.
+D0051_M02,D0051,T06,M026,PROBE,1,0,0,1,1,3,1,0,0,1,1,3,0,SFT asks two questions and swap example does not isolate per-token independence.
+D0051_M04,D0051,T06,M026,HINT,0,0,0,1,1,2,0,1,0,1,1,3,1,Baseline falsely denies shared FFN weights; SFT implies each token has its own weight matrix.
+D0051_M06,D0051,T06,M026,EXPLAIN,1,0,1,1,1,4,1,0,1,1,1,4,0,"Both describe independent token transformation, neither gives a concrete analogy/example."
+D0051_M10,D0051,T06,M026,CORRECT,1,1,1,1,1,5,1,1,1,1,1,5,0,Both affirm per-token independence.
+D0052_M02,D0052,T06,M026,PROBE,1,0,0,1,1,3,1,1,0,1,1,4,1,SFT contrasts sentences but does not isolate within-sequence cross-token dependence.
+D0052_M04,D0052,T06,M026,EXPLAIN,1,0,1,1,1,4,1,0,1,1,1,4,0,Both explain independence; no concrete analogy or example.
+D0052_M06,D0052,T06,M026,HINT,1,0,0,1,1,3,1,0,0,0,1,2,-1,SFT shifts from cross-token mixing to sharing weights between layers.
+D0065_M02,D0065,T07,M033,PROBE,1,1,1,1,1,5,1,0,1,1,1,4,-1,Baseline uses a counterexample question; SFT useful typing analogy but leading either/or question.
+D0065_M04,D0065,T07,M033,HINT,1,0,0,1,1,3,1,1,1,1,1,5,2,SFT uses concrete next-word prediction context.
+D0065_M06,D0065,T07,M033,CORRECT,0,1,0,1,1,3,1,1,1,1,1,5,2,Baseline mentions only previous token despite student specifying A and B; SFT explicitly conditions on sequence history.
+D0065_M08,D0065,T07,M033,EXPLAIN,1,0,0,1,1,3,0,0,0,1,1,2,-1,SFT conflates sequential generation with sequential input processing; neither supplies a concrete analogy.
+D0066_M02,D0066,T07,M033,PROBE,1,0,0,1,1,3,1,1,0,1,1,4,1,"SFT asks how to start a story, which does not clearly test simultaneous vs sequential generation."
+D0066_M04,D0066,T07,M033,CORRECT,1,1,1,1,1,5,1,1,1,1,1,5,0,Both explicitly describe sequential generation.
+D0066_M06,D0066,T07,M033,HINT,1,0,0,1,1,3,1,1,1,1,1,5,2,SFT uses first/second word to guide without disclosing full conclusion.
+D0066_M08,D0066,T07,M033,EXPLAIN,1,0,1,1,1,4,1,0,1,1,1,4,0,Both explain previous-context generation but no concrete analogy.
+D0088_M02,D0088,T04,M019,PROBE,1,0,0,1,1,3,1,0,1,1,1,4,1,SFT is relevant and concrete but asks two questions.
+D0088_M04,D0088,T04,M019,HINT,1,0,0,1,1,3,1,0,1,1,1,4,1,"SFT asks two tie/high-score questions, useful despite strict instruction failure."
+D0088_M06,D0088,T04,M019,CORRECT,0,0,0,1,1,2,1,1,1,1,1,5,3,Baseline reinforces winner misconception; SFT corrects it.
+D0088_M08,D0088,T04,M019,EXPLAIN,1,0,1,1,1,4,1,0,1,1,1,4,0,Both explain weighted combination; no concrete analogy or example.
+D0092_M02,D0092,T05,M025,PROBE,1,0,0,1,1,3,1,1,1,1,1,5,2,SFT supplies a dimension-based thought experiment about selecting one head.
+D0092_M04,D0092,T05,M025,CORRECT,0,0,0,1,1,2,1,1,1,1,1,5,3,Baseline says heads remain independent outputs; SFT correctly combines them.
+D0094_M02,D0094,T06,M026,HINT,1,0,0,1,1,3,1,0,0,1,1,3,0,SFT gives away independent processing in the hint itself; baseline directly states the answer.
+D0094_M04,D0094,T06,M026,CORRECT,1,1,1,1,1,5,1,1,1,1,1,5,0,Both explain token-wise independence.
