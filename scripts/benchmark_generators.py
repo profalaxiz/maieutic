@@ -114,7 +114,13 @@ CASES = [
 # BENCHMARK EXECUTION
 # ==========================================
 
-def main():
+def main(
+    generators=None,
+    results_path=RESULTS_PATH
+):
+
+    if generators is None:
+        generators = GENERATORS
 
     results = []
 
@@ -135,7 +141,7 @@ def main():
         print("Action:", case["action"])
         print("Student:", case["answer"])
 
-        for name, generator in GENERATORS.items():
+        for name, generator in generators.items():
 
             start = time.perf_counter()
 
@@ -167,18 +173,22 @@ def main():
 
     # Save experimental results
 
-    RESULTS_PATH.parent.mkdir(
+    results_path.parent.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    RESULTS_PATH.write_text(
-        json.dumps(results, indent=2),
+    results_path.write_text(
+        json.dumps(
+            results,
+            indent=2,
+            ensure_ascii=False
+        ),
         encoding="utf-8"
     )
 
     print(f"\nTotal responses: {len(results)}")
-    print(f"Results saved to: {RESULTS_PATH}")
+    print(f"Results saved to: {results_path}")
 
 
 if __name__ == "__main__":

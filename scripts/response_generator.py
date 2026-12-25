@@ -40,7 +40,8 @@ def generate_response(
     reference_answer: str,
     misconception: str,
     history: list[dict] | None = None,
-    verification_question: str | None = None
+    verification_question: str | None = None,
+    model: str = MODEL
 ) -> str:
 
     if action == "ASSESS":
@@ -103,7 +104,7 @@ Return only the tutor's response.
     ] + history
 
     response = chat(
-        model=MODEL,
+        model=model,
         messages=messages,
         options={
             "temperature": 0,
