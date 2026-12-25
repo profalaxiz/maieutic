@@ -1,0 +1,1807 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "train": [
+    {
+      "dialogue_id": "D0001",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 192,
+      "completion_tokens": 29,
+      "total_tokens": 221,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0004",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 204,
+      "completion_tokens": 16,
+      "total_tokens": 220,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0004",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 241,
+      "completion_tokens": 16,
+      "total_tokens": 257,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0004",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 273,
+      "completion_tokens": 21,
+      "total_tokens": 294,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0005",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 215,
+      "completion_tokens": 23,
+      "total_tokens": 238,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0005",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 261,
+      "completion_tokens": 37,
+      "total_tokens": 298,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0006",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 198,
+      "completion_tokens": 15,
+      "total_tokens": 213,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0006",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 235,
+      "completion_tokens": 19,
+      "total_tokens": 254,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0006",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 276,
+      "completion_tokens": 28,
+      "total_tokens": 304,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0007",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 200,
+      "completion_tokens": 15,
+      "total_tokens": 215,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0007",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 235,
+      "completion_tokens": 25,
+      "total_tokens": 260,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0007",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 285,
+      "completion_tokens": 31,
+      "total_tokens": 316,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0008",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 230,
+      "completion_tokens": 18,
+      "total_tokens": 248,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0008",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 278,
+      "completion_tokens": 25,
+      "total_tokens": 303,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0008",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 330,
+      "completion_tokens": 33,
+      "total_tokens": 363,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0011",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 225,
+      "completion_tokens": 19,
+      "total_tokens": 244,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0011",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 261,
+      "completion_tokens": 24,
+      "total_tokens": 285,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0011",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 304,
+      "completion_tokens": 49,
+      "total_tokens": 353,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0011",
+      "message_index": 8,
+      "action": "EXPLAIN",
+      "prompt_tokens": 381,
+      "completion_tokens": 61,
+      "total_tokens": 442,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0012",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 211,
+      "completion_tokens": 33,
+      "total_tokens": 244,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0012",
+      "message_index": 4,
+      "action": "EXPLAIN",
+      "prompt_tokens": 272,
+      "completion_tokens": 61,
+      "total_tokens": 333,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0012",
+      "message_index": 6,
+      "action": "HINT",
+      "prompt_tokens": 364,
+      "completion_tokens": 76,
+      "total_tokens": 440,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0013",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 218,
+      "completion_tokens": 22,
+      "total_tokens": 240,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0013",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 273,
+      "completion_tokens": 45,
+      "total_tokens": 318,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0013",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 351,
+      "completion_tokens": 94,
+      "total_tokens": 445,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0018",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 234,
+      "completion_tokens": 29,
+      "total_tokens": 263,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0018",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 296,
+      "completion_tokens": 39,
+      "total_tokens": 335,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0018",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 372,
+      "completion_tokens": 42,
+      "total_tokens": 414,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0018",
+      "message_index": 8,
+      "action": "EXPLAIN",
+      "prompt_tokens": 445,
+      "completion_tokens": 56,
+      "total_tokens": 501,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0019",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 216,
+      "completion_tokens": 34,
+      "total_tokens": 250,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0019",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 283,
+      "completion_tokens": 28,
+      "total_tokens": 311,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0019",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 332,
+      "completion_tokens": 41,
+      "total_tokens": 373,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0020",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 218,
+      "completion_tokens": 26,
+      "total_tokens": 244,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0020",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 264,
+      "completion_tokens": 27,
+      "total_tokens": 291,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0020",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 313,
+      "completion_tokens": 35,
+      "total_tokens": 348,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0021",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 241,
+      "completion_tokens": 27,
+      "total_tokens": 268,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0021",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 297,
+      "completion_tokens": 27,
+      "total_tokens": 324,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0021",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 366,
+      "completion_tokens": 34,
+      "total_tokens": 400,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0024",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 211,
+      "completion_tokens": 37,
+      "total_tokens": 248,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0024",
+      "message_index": 4,
+      "action": "CORRECT",
+      "prompt_tokens": 271,
+      "completion_tokens": 38,
+      "total_tokens": 309,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0024",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 329,
+      "completion_tokens": 41,
+      "total_tokens": 370,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0025",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 206,
+      "completion_tokens": 30,
+      "total_tokens": 236,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0025",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 255,
+      "completion_tokens": 28,
+      "total_tokens": 283,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0025",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 312,
+      "completion_tokens": 43,
+      "total_tokens": 355,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0026",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 244,
+      "completion_tokens": 28,
+      "total_tokens": 272,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0026",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 305,
+      "completion_tokens": 29,
+      "total_tokens": 334,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0026",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 371,
+      "completion_tokens": 57,
+      "total_tokens": 428,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0027",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 210,
+      "completion_tokens": 14,
+      "total_tokens": 224,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0027",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 242,
+      "completion_tokens": 30,
+      "total_tokens": 272,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0027",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 294,
+      "completion_tokens": 43,
+      "total_tokens": 337,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0027",
+      "message_index": 8,
+      "action": "EXPLAIN",
+      "prompt_tokens": 367,
+      "completion_tokens": 53,
+      "total_tokens": 420,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0028",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 227,
+      "completion_tokens": 29,
+      "total_tokens": 256,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0028",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 291,
+      "completion_tokens": 23,
+      "total_tokens": 314,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0028",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 354,
+      "completion_tokens": 56,
+      "total_tokens": 410,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0029",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 211,
+      "completion_tokens": 26,
+      "total_tokens": 237,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0029",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 266,
+      "completion_tokens": 36,
+      "total_tokens": 302,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0029",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 338,
+      "completion_tokens": 38,
+      "total_tokens": 376,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0032",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 223,
+      "completion_tokens": 14,
+      "total_tokens": 237,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0032",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 258,
+      "completion_tokens": 36,
+      "total_tokens": 294,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0032",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 336,
+      "completion_tokens": 59,
+      "total_tokens": 395,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0033",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 224,
+      "completion_tokens": 25,
+      "total_tokens": 249,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0033",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 276,
+      "completion_tokens": 25,
+      "total_tokens": 301,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0033",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 326,
+      "completion_tokens": 53,
+      "total_tokens": 379,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0033",
+      "message_index": 8,
+      "action": "EXPLAIN",
+      "prompt_tokens": 408,
+      "completion_tokens": 80,
+      "total_tokens": 488,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0034",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 226,
+      "completion_tokens": 22,
+      "total_tokens": 248,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0034",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 270,
+      "completion_tokens": 29,
+      "total_tokens": 299,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0034",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 330,
+      "completion_tokens": 75,
+      "total_tokens": 405,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0035",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 210,
+      "completion_tokens": 25,
+      "total_tokens": 235,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0035",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 263,
+      "completion_tokens": 33,
+      "total_tokens": 296,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0035",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 329,
+      "completion_tokens": 62,
+      "total_tokens": 391,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0036",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 216,
+      "completion_tokens": 25,
+      "total_tokens": 241,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0036",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 277,
+      "completion_tokens": 39,
+      "total_tokens": 316,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0036",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 355,
+      "completion_tokens": 71,
+      "total_tokens": 426,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0041",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 223,
+      "completion_tokens": 25,
+      "total_tokens": 248,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0041",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 275,
+      "completion_tokens": 27,
+      "total_tokens": 302,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0041",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 332,
+      "completion_tokens": 35,
+      "total_tokens": 367,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0042",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 217,
+      "completion_tokens": 18,
+      "total_tokens": 235,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0042",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 263,
+      "completion_tokens": 25,
+      "total_tokens": 288,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0042",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 328,
+      "completion_tokens": 44,
+      "total_tokens": 372,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0043",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 218,
+      "completion_tokens": 24,
+      "total_tokens": 242,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0043",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 267,
+      "completion_tokens": 28,
+      "total_tokens": 295,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0043",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 333,
+      "completion_tokens": 53,
+      "total_tokens": 386,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0044",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 208,
+      "completion_tokens": 16,
+      "total_tokens": 224,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0044",
+      "message_index": 4,
+      "action": "EXPLAIN",
+      "prompt_tokens": 251,
+      "completion_tokens": 67,
+      "total_tokens": 318,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0044",
+      "message_index": 6,
+      "action": "HINT",
+      "prompt_tokens": 343,
+      "completion_tokens": 43,
+      "total_tokens": 386,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0045",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 239,
+      "completion_tokens": 31,
+      "total_tokens": 270,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0045",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 284,
+      "completion_tokens": 34,
+      "total_tokens": 318,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0045",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 339,
+      "completion_tokens": 44,
+      "total_tokens": 383,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0046",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 216,
+      "completion_tokens": 33,
+      "total_tokens": 249,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0046",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 277,
+      "completion_tokens": 27,
+      "total_tokens": 304,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0046",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 334,
+      "completion_tokens": 45,
+      "total_tokens": 379,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0053",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 219,
+      "completion_tokens": 30,
+      "total_tokens": 249,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0053",
+      "message_index": 4,
+      "action": "CORRECT",
+      "prompt_tokens": 273,
+      "completion_tokens": 56,
+      "total_tokens": 329,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0053",
+      "message_index": 6,
+      "action": "HINT",
+      "prompt_tokens": 353,
+      "completion_tokens": 47,
+      "total_tokens": 400,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0054",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 212,
+      "completion_tokens": 25,
+      "total_tokens": 237,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0054",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 274,
+      "completion_tokens": 16,
+      "total_tokens": 290,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0054",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 319,
+      "completion_tokens": 47,
+      "total_tokens": 366,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0055",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 226,
+      "completion_tokens": 46,
+      "total_tokens": 272,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0055",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 308,
+      "completion_tokens": 37,
+      "total_tokens": 345,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0055",
+      "message_index": 6,
+      "action": "PROBE",
+      "prompt_tokens": 390,
+      "completion_tokens": 54,
+      "total_tokens": 444,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0056",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 269,
+      "completion_tokens": 32,
+      "total_tokens": 301,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0056",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 334,
+      "completion_tokens": 29,
+      "total_tokens": 363,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0056",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 396,
+      "completion_tokens": 126,
+      "total_tokens": 522,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0057",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 219,
+      "completion_tokens": 24,
+      "total_tokens": 243,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0057",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 267,
+      "completion_tokens": 31,
+      "total_tokens": 298,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0057",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 321,
+      "completion_tokens": 59,
+      "total_tokens": 380,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0058",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 230,
+      "completion_tokens": 23,
+      "total_tokens": 253,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0058",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 277,
+      "completion_tokens": 27,
+      "total_tokens": 304,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0058",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 328,
+      "completion_tokens": 46,
+      "total_tokens": 374,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0061",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 217,
+      "completion_tokens": 19,
+      "total_tokens": 236,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0061",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 266,
+      "completion_tokens": 33,
+      "total_tokens": 299,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0061",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 333,
+      "completion_tokens": 59,
+      "total_tokens": 392,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0062",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 217,
+      "completion_tokens": 22,
+      "total_tokens": 239,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0062",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 258,
+      "completion_tokens": 25,
+      "total_tokens": 283,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0062",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 305,
+      "completion_tokens": 46,
+      "total_tokens": 351,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0063",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 233,
+      "completion_tokens": 16,
+      "total_tokens": 249,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0063",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 276,
+      "completion_tokens": 33,
+      "total_tokens": 309,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0063",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 338,
+      "completion_tokens": 55,
+      "total_tokens": 393,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0063",
+      "message_index": 8,
+      "action": "EXPLAIN",
+      "prompt_tokens": 421,
+      "completion_tokens": 56,
+      "total_tokens": 477,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0064",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 221,
+      "completion_tokens": 17,
+      "total_tokens": 238,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0064",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 254,
+      "completion_tokens": 28,
+      "total_tokens": 282,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0064",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 317,
+      "completion_tokens": 58,
+      "total_tokens": 375,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0069",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 260,
+      "completion_tokens": 29,
+      "total_tokens": 289,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0069",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 319,
+      "completion_tokens": 39,
+      "total_tokens": 358,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0069",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 390,
+      "completion_tokens": 77,
+      "total_tokens": 467,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0070",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 245,
+      "completion_tokens": 35,
+      "total_tokens": 280,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0070",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 310,
+      "completion_tokens": 33,
+      "total_tokens": 343,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0070",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 374,
+      "completion_tokens": 50,
+      "total_tokens": 424,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0073",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 221,
+      "completion_tokens": 22,
+      "total_tokens": 243,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0073",
+      "message_index": 4,
+      "action": "CORRECT",
+      "prompt_tokens": 259,
+      "completion_tokens": 42,
+      "total_tokens": 301,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0073",
+      "message_index": 6,
+      "action": "HINT",
+      "prompt_tokens": 340,
+      "completion_tokens": 48,
+      "total_tokens": 388,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0074",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 218,
+      "completion_tokens": 21,
+      "total_tokens": 239,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0074",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 256,
+      "completion_tokens": 28,
+      "total_tokens": 284,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0074",
+      "message_index": 6,
+      "action": "PROBE",
+      "prompt_tokens": 309,
+      "completion_tokens": 20,
+      "total_tokens": 329,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0074",
+      "message_index": 8,
+      "action": "CORRECT",
+      "prompt_tokens": 346,
+      "completion_tokens": 44,
+      "total_tokens": 390,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0075",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 235,
+      "completion_tokens": 38,
+      "total_tokens": 273,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0075",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 297,
+      "completion_tokens": 34,
+      "total_tokens": 331,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0075",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 361,
+      "completion_tokens": 79,
+      "total_tokens": 440,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0076",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 216,
+      "completion_tokens": 25,
+      "total_tokens": 241,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0076",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 264,
+      "completion_tokens": 67,
+      "total_tokens": 331,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0076",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 364,
+      "completion_tokens": 65,
+      "total_tokens": 429,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0081",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 211,
+      "completion_tokens": 18,
+      "total_tokens": 229,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0081",
+      "message_index": 4,
+      "action": "CORRECT",
+      "prompt_tokens": 251,
+      "completion_tokens": 42,
+      "total_tokens": 293,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0081",
+      "message_index": 6,
+      "action": "PROBE",
+      "prompt_tokens": 321,
+      "completion_tokens": 24,
+      "total_tokens": 345,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0083",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 255,
+      "completion_tokens": 29,
+      "total_tokens": 284,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0083",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 321,
+      "completion_tokens": 39,
+      "total_tokens": 360,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0083",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 394,
+      "completion_tokens": 52,
+      "total_tokens": 446,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0084",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 233,
+      "completion_tokens": 29,
+      "total_tokens": 262,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0084",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 310,
+      "completion_tokens": 33,
+      "total_tokens": 343,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0084",
+      "message_index": 6,
+      "action": "PROBE",
+      "prompt_tokens": 372,
+      "completion_tokens": 37,
+      "total_tokens": 409,
+      "prefix_match": true
+    }
+  ],
+  "validation": [
+    {
+      "dialogue_id": "D0009",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 230,
+      "completion_tokens": 25,
+      "total_tokens": 255,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0009",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 281,
+      "completion_tokens": 25,
+      "total_tokens": 306,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0009",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 324,
+      "completion_tokens": 20,
+      "total_tokens": 344,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0010",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 242,
+      "completion_tokens": 25,
+      "total_tokens": 267,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0010",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 291,
+      "completion_tokens": 20,
+      "total_tokens": 311,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0010",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 339,
+      "completion_tokens": 33,
+      "total_tokens": 372,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0016",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 230,
+      "completion_tokens": 21,
+      "total_tokens": 251,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0016",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 274,
+      "completion_tokens": 37,
+      "total_tokens": 311,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0016",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 346,
+      "completion_tokens": 67,
+      "total_tokens": 413,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0017",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 218,
+      "completion_tokens": 26,
+      "total_tokens": 244,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0017",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 267,
+      "completion_tokens": 42,
+      "total_tokens": 309,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0017",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 330,
+      "completion_tokens": 33,
+      "total_tokens": 363,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0022",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 253,
+      "completion_tokens": 34,
+      "total_tokens": 287,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0022",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 318,
+      "completion_tokens": 34,
+      "total_tokens": 352,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0022",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 388,
+      "completion_tokens": 53,
+      "total_tokens": 441,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0023",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 224,
+      "completion_tokens": 25,
+      "total_tokens": 249,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0023",
+      "message_index": 4,
+      "action": "CORRECT",
+      "prompt_tokens": 274,
+      "completion_tokens": 25,
+      "total_tokens": 299,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0023",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 326,
+      "completion_tokens": 30,
+      "total_tokens": 356,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0039",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 244,
+      "completion_tokens": 40,
+      "total_tokens": 284,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0039",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 316,
+      "completion_tokens": 24,
+      "total_tokens": 340,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0039",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 364,
+      "completion_tokens": 59,
+      "total_tokens": 423,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0040",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 219,
+      "completion_tokens": 22,
+      "total_tokens": 241,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0040",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 265,
+      "completion_tokens": 23,
+      "total_tokens": 288,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0040",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 316,
+      "completion_tokens": 37,
+      "total_tokens": 353,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0047",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 226,
+      "completion_tokens": 24,
+      "total_tokens": 250,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0047",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 280,
+      "completion_tokens": 62,
+      "total_tokens": 342,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0047",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 382,
+      "completion_tokens": 54,
+      "total_tokens": 436,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0047",
+      "message_index": 8,
+      "action": "CORRECT",
+      "prompt_tokens": 463,
+      "completion_tokens": 28,
+      "total_tokens": 491,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0048",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 228,
+      "completion_tokens": 22,
+      "total_tokens": 250,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0048",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 278,
+      "completion_tokens": 40,
+      "total_tokens": 318,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0048",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 352,
+      "completion_tokens": 41,
+      "total_tokens": 393,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0059",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 224,
+      "completion_tokens": 23,
+      "total_tokens": 247,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0059",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 273,
+      "completion_tokens": 27,
+      "total_tokens": 300,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0059",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 319,
+      "completion_tokens": 53,
+      "total_tokens": 372,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0060",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 211,
+      "completion_tokens": 20,
+      "total_tokens": 231,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0060",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 252,
+      "completion_tokens": 25,
+      "total_tokens": 277,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0060",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 302,
+      "completion_tokens": 57,
+      "total_tokens": 359,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0067",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 226,
+      "completion_tokens": 32,
+      "total_tokens": 258,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0067",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 290,
+      "completion_tokens": 35,
+      "total_tokens": 325,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0067",
+      "message_index": 6,
+      "action": "EXPLAIN",
+      "prompt_tokens": 350,
+      "completion_tokens": 51,
+      "total_tokens": 401,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0068",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 239,
+      "completion_tokens": 25,
+      "total_tokens": 264,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0068",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 301,
+      "completion_tokens": 30,
+      "total_tokens": 331,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0068",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 360,
+      "completion_tokens": 44,
+      "total_tokens": 404,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0077",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 252,
+      "completion_tokens": 33,
+      "total_tokens": 285,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0077",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 318,
+      "completion_tokens": 27,
+      "total_tokens": 345,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0077",
+      "message_index": 6,
+      "action": "CORRECT",
+      "prompt_tokens": 367,
+      "completion_tokens": 50,
+      "total_tokens": 417,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0078",
+      "message_index": 2,
+      "action": "PROBE",
+      "prompt_tokens": 262,
+      "completion_tokens": 25,
+      "total_tokens": 287,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0078",
+      "message_index": 4,
+      "action": "HINT",
+      "prompt_tokens": 309,
+      "completion_tokens": 38,
+      "total_tokens": 347,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0078",
+      "message_index": 6,
+      "action": "PROBE",
+      "prompt_tokens": 382,
+      "completion_tokens": 29,
+      "total_tokens": 411,
+      "prefix_match": true
+    },
+    {
+      "dialogue_id": "D0078",
+      "message_index": 8,
+      "action": "CORRECT",
+      "prompt_tokens": 446,
+      "completion_tokens": 55,
+      "total_tokens": 501,
+      "prefix_match": true
+    }
+  ]
+}
