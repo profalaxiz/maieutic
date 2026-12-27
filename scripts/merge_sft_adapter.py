@@ -1,13 +1,13 @@
 from pathlib import Path
 
-import torch
+import torch # type: ignore
 
 from transformers import (
     AutoModelForCausalLM,
     AutoTokenizer
 )
 
-from peft import (
+from peft import ( # type: ignore
     PeftConfig,
     PeftModel
 )
