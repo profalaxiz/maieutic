@@ -259,3 +259,13 @@ Maieutic investigates how adaptive tutoring agents can move past just giving out
 The long-term objective is to explore reinforcement learning
 for optimizing teaching strategies based on student
 understanding, pedagogical quality, and learning efficiency.
+
+
+## License
+
+The original source code and software documentation of
+Maieutic are licensed under the [MIT License](LICENSE).
+
+Third-party models and datasets remain subject to their
+respective licenses. The MIT License does not extend to
+model weights or datasets.
