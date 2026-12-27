@@ -16,7 +16,8 @@ can be combined to develop adaptive educational agents.
 
 Under active development (V3 prototype)
 
-The current teaching domain is **Transformer fundamentals**.
+The dataset covers Transformer fundamentals, while the
+current interactive prototype focuses on causal self-attention.
 
 ## Architecture
 
@@ -110,7 +111,10 @@ Adaptation (QLoRA) with completion-only supervision.
 ### Held-Out Response Evaluation
 
 Preliminary manual rubric evaluation on 51 paired
-held-out response cases.
+held-out response cases covering seven unseen misconceptions.
+
+The comparison was performed between the baseline and
+SFT models using NF4 quantization, before local GGUF deployment.
 
 | Metric | Baseline | SFT |
 |---|---:|---:|
@@ -150,6 +154,68 @@ with no premature concept completion.
 
 Assessment and response-generation errors were observed
 and documented for future optimization.
+
+
+## Quick Start
+
+### Requirements
+
+- Python 3.12
+- Ollama
+- GPU recommended for fine-tuning, but not required for inference
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/profalaxiz/maieutic.git
+cd maieutic
+```
+
+Create and activate a virtual environment (Windows):
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Install Ollama from https://ollama.com/ and ensure it is running.
+
+Download the student assessor model:
+
+```bash
+ollama pull qwen2.5:7b-instruct-q4_K_M
+```
+
+### Run Maieutic
+
+Template-based adaptive tutor:
+
+```bash
+python scripts/chat_tutor_v3.py --generator template
+```
+
+Fine-tuned adaptive tutor:
+
+```bash
+python scripts/chat_tutor_v3.py --generator sft
+```
+
+The SFT version requires the locally deployed
+`maieutic:sft-v1` model. Model weights are not currently
+distributed with this repository.
+
+### Training
+
+The supervised fine-tuning pipeline is available in:
+
+`notebooks/maieutic_qlora_training.ipynb`
+
+Training was performed using QLoRA on a Tesla T4 GPU
+through Google Colab.
+
 
 ## Implemented
 
