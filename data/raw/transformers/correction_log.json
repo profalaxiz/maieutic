@@ -1,0 +1,152 @@
+[
+  {
+    "dialogue_id": "D0003",
+    "message_index": 5,
+    "old_content": "Maybe 'unbelievable' could be split into smaller pieces, like 'un', 'believe', '##able'?",
+    "new_content": "Maybe it could be split into 'un', 'believ' and 'able'?"
+  },
+  {
+    "dialogue_id": "D0003",
+    "message_index": 6,
+    "old_content": "Yes, in subword tokenization, 'unbelievable' could be split into 'un', 'believe', '##able'. Also, punctuation like commas and exclamation marks become separate tokens. So a token can be a whole word, a subword, a character, punctuation, or a special symbol. The key idea is that a token is any unit that the tokenizer decides to treat as atomic for the model. Do you see why this matters?",
+    "new_content": "Yes. A hypothetical tokenizer could split the word into those pieces if they exist in its vocabulary. Punctuation may also be represented as separate tokens, depending on the tokenizer."
+  },
+  {
+    "dialogue_id": "D0023",
+    "message_index": 4,
+    "old_content": "Attention scores depend only on the token representations; without any extra signals, the model treats every pair equally. We need to inject position signals so the model can distinguish \"A before B\" from \"B before A\".",
+    "new_content": "Without positional information or position-dependent masking, self-attention can distinguish token content but does not inherently distinguish sequence order."
+  },
+  {
+    "dialogue_id": "D0023",
+    "message_index": 6,
+    "old_content": "Exactly. Common strategies are adding learnable positional embeddings or using sinusoidal or rotary positional encodings. These add a position‑dependent vector to each token embedding before attention. That way the dot‑product includes position cues.",
+    "new_content": "Some Transformers add positional vectors to embeddings. Others, such as those using rotary positional embeddings, apply position-dependent rotations to query and key vectors."
+  },
+  {
+    "dialogue_id": "D0001",
+    "message_index": 4,
+    "old_content": "Would attending only to the immediately preceding token provide that information?",
+    "new_content": "In a causal Transformer, could a token attend to another token that appeared four positions earlier?"
+  },
+  {
+    "dialogue_id": "D0001",
+    "message_index": 5,
+    "old_content": "No. It would need to attend to more distant tokens.",
+    "new_content": "Yes, provided that the attention mask allows it. Attention is not restricted to adjacent tokens."
+  },
+  {
+    "dialogue_id": "D0004",
+    "message_index": 9,
+    "old_content": "The French model might use subword tokens that make sense in French, while the Chinese model would need tokens that capture Chinese characters or phrases, so they'd use different vocab and algorithms.",
+    "new_content": "They could have different vocabularies or tokenization algorithms, but they could also share a multilingual tokenizer."
+  },
+  {
+    "dialogue_id": "D0005",
+    "message_index": 6,
+    "old_content": "Great. Now, suppose a model uses a byte‑pair‑encoding (BPE) tokenizer and another uses a WordPiece tokenizer. If you encode the word 'unbelievable', what different token splits could you expect from each tokenizer?",
+    "new_content": "Could two tokenizers with different vocabularies produce different numbers of tokens for the same word? Why?"
+  },
+  {
+    "dialogue_id": "D0005",
+    "message_index": 7,
+    "old_content": "Well, the BPE tokenizer might split it into ['un', '##bel', '##iev', '##able'] while the WordPiece might do something like ['un', 'bel', '##ie', '##vable']—different subwords, so the models might see the word differently.",
+    "new_content": "Yes. One vocabulary might contain the entire word, while another might require several subword tokens."
+  },
+  {
+    "dialogue_id": "D0008",
+    "message_index": 6,
+    "old_content": "Yes, that's the idea. Tokenizers like BPE or WordPiece split words into subword pieces that are present in the vocabulary. If a whole word isn't in the vocab, the tokenizer breaks it into known subwords so the model can still process it.",
+    "new_content": "Subword tokenizers can often represent unfamiliar words using smaller vocabulary units. If that is impossible, some tokenizers use an unknown token or byte-level fallback."
+  },
+  {
+    "dialogue_id": "D0008",
+    "message_index": 8,
+    "old_content": "Exactly. Now, consider the word \"intercontinental\". How might a subword tokenizer handle it if none of its parts are in the vocab? What subword pieces might it produce?",
+    "new_content": "If a word is absent from the vocabulary but can be constructed from known subwords, must it be discarded?"
+  },
+  {
+    "dialogue_id": "D0008",
+    "message_index": 9,
+    "old_content": "It would split it into smaller subwords like \"inter\", \"cont\", \"in\", \"ental\", or maybe \"inter\", \"continental\", if those are in vocab. If not, it would continue splitting until it reaches known subwords like \"inter\", \"con\", \"ten\", \"t\", \"al\".",
+    "new_content": "No. It can be represented using those known subwords. The entire word does not need to be in the vocabulary."
+  },
+  {
+    "dialogue_id": "D0009",
+    "message_index": 4,
+    "old_content": "Consider how a tokenizer is built: it counts word frequencies and assigns IDs based on that. Similarity isn't a factor.",
+    "new_content": "Consider token IDs as indices into a vocabulary. Does the numerical distance between two indices necessarily tell us anything about meaning?"
+  },
+  {
+    "dialogue_id": "D0009",
+    "message_index": 5,
+    "old_content": "So the IDs are just numbers assigned by frequency, not by meaning.",
+    "new_content": "No, the indices could be assigned in different ways."
+  },
+  {
+    "dialogue_id": "D0009",
+    "message_index": 6,
+    "old_content": "Exactly. The IDs are vocabulary indices determined by the tokenization process, primarily frequency or other heuristics, not by semantic similarity.",
+    "new_content": "Exactly. Token IDs identify vocabulary entries. Their values do not inherently encode meaning or frequency."
+  },
+  {
+    "dialogue_id": "D0009",
+    "message_index": 8,
+    "old_content": "Right. Think of a hypothetical tokenizer that has a dictionary of 100,000 words. The most common word gets ID 0, next most common ID 1, and so on. Two synonyms could be ranked 500 and 800, showing no relation in IDs.",
+    "new_content": "If two tokens have IDs 42 and 133, can you determine their semantic similarity or frequency from those IDs alone?"
+  },
+  {
+    "dialogue_id": "D0009",
+    "message_index": 9,
+    "old_content": "If I see IDs 42 and 133, I can't infer anything about similarity, only that 42 is more frequent than 133.",
+    "new_content": "No. Both are simply vocabulary indices."
+  },
+  {
+    "dialogue_id": "D0010",
+    "message_index": 9,
+    "old_content": "Yes, the embeddings would be close because the model learns that relation, not the IDs.",
+    "new_content": "Their embeddings might be similar if the model learned related representations, but their token IDs do not guarantee this."
+  },
+  {
+    "dialogue_id": "D0055",
+    "message_index": 7,
+    "old_content": "Sure. If I have logits [2, 1, 0], the softmax might give something like [0.63, 0.24, 0.09] which all add to 1. For layer norm, I'm guessing it would keep the same numbers but maybe scale them so the mean is zero and the variance is one?",
+    "new_content": "For logits [2, 1, 0], softmax produces approximately [0.665, 0.245, 0.090]. Layer normalization instead centers and scales the features."
+  },
+  {
+    "dialogue_id": "D0055",
+    "message_index": 9,
+    "old_content": "For softmax, I expect a probability vector like [0.4, 0.5, 0.1] that sums to 1. For layer norm, I think it would adjust the numbers so that the mean is 0 and the standard deviation is 1, so maybe something like [-1.2, 0.8, 0.4] or similar, but still the same shape.",
+    "new_content": "Softmax produces approximately [0.245, 0.665, 0.090]. Layer normalization produces approximately [0, 1.225, -1.225] before its learned scale and shift, ignoring the small numerical stabilization constant."
+  },
+  {
+    "dialogue_id": "D0065",
+    "message_index": 4,
+    "old_content": "Imagine you have a simple sequence: \"Hello\". If the model produced all three letters in one go, how would it know where to start the next letter?",
+    "new_content": "Imagine a sequence consisting of three tokens: A, B and C. How could the prediction of C depend on previously generated tokens?"
+  },
+  {
+    "dialogue_id": "D0065",
+    "message_index": 5,
+    "old_content": "It wouldn't, so it would have to produce the letters independently, but that's not how language works.",
+    "new_content": "The model would need to use A and B as context."
+  },
+  {
+    "dialogue_id": "D0065",
+    "message_index": 6,
+    "old_content": "Actually, it outputs one token at a time. After producing 'H', it feeds that token back into the model as context to produce 'e', then 'l', and so on. The previous tokens are part of the state for each new step.",
+    "new_content": "Exactly. Autoregressive generation predicts one token at a time, conditioning on the available prefix."
+  },
+  {
+    "dialogue_id": "D0067",
+    "message_index": 10,
+    "old_content": "Great, that shows you understand how Transformers use attention to gather context in parallel instead of relying on recurrent hidden‑state transitions. Well done!",
+    "new_content": "Can a Transformer process positions in a known input sequence in parallel while still generating new tokens sequentially?"
+  },
+  {
+    "dialogue_id": "D0067",
+    "message_index": 11,
+    "old_content": "Thank you! I see now that Transformers are not RNNs after all.",
+    "new_content": "Yes. Processing a known sequence can be parallelized, but autoregressive generation predicts new tokens sequentially."
+  }
+]

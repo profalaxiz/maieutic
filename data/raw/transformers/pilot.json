@@ -1,0 +1,82 @@
+[
+    {
+    "dialogue_id": "D0001",
+    "scenario_id": "S0001",
+    "topic_id": "T04",
+    "question": "Can self-attention consider distant tokens?",
+    "reference_answer": "Self-attention allows a token to attend to distant tokens permitted by the attention mask.",
+    "student_level": "beginner",
+    "misconception_id": "M016",
+    "misconception": "Self-attention only considers the immediately preceding token.",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Which other tokens can a token attend to?"
+      },
+      {
+        "role": "user",
+        "content": "Only the previous token."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "In the sentence 'The animal was tired because it had been running', which earlier word helps you understand what 'it' refers to?"
+      },
+      {
+        "role": "user",
+        "content": "The word animal."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Would attending only to the immediately preceding token provide that information?"
+      },
+      {
+        "role": "user",
+        "content": "No. It would need to attend to more distant tokens."
+      }
+    ],
+    "outcome": "resolved"
+    },
+    {
+    "dialogue_id": "D0002",
+    "scenario_id": "S0002",
+    "topic_id": "T01",
+    "question": "Is a token always the same as a word?",
+    "reference_answer": "No. A token is a unit produced by the tokenizer, which can be a whole word, part of a word, a character, punctuation or a special symbol, depending on the tokenization method and vocabulary.",
+    "student_level": "beginner",
+    "misconception_id": "M001",
+    "misconception": "Each word is always exactly one token.",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "When a tokenizer processes a sentence, how many tokens does each word become?"
+      },
+      {
+        "role": "user",
+        "content": "Exactly one. A token is just a word."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Suppose a tokenizer's vocabulary contains 'play' and 'ing' but not 'playing'. How could it represent the word 'playing'?"
+      },
+      {
+        "role": "user",
+        "content": "It could split it into 'play' and 'ing'."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "In that case, how many words and how many tokens are there, and what does this tell you about your first answer?"
+      },
+      {
+        "role": "user",
+        "content": "There is one word but two tokens, so a token is not always a whole word."
+      }
+    ],
+    "outcome": "resolved"
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "answer_leakage": 2,
+      "factual_correctness": 2,
+      "outcome_consistency": 2,
+      "pedagogical_quality": 2,
+      "student_realism": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0001",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0002",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 1
+    },
+    "issues": [
+      "The recorded outcome is 'partially_resolved', but the student's final response shows a fairly solid grasp of tokenization concepts, making 'partially_resolved' slightly conservative. A 'resolved' label would be more consistent with the demonstrated understanding."
+    ],
+    "recommended_outcome": "resolved",
+    "total_score": 9,
+    "review_required": true,
+    "dialogue_id": "D0003",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0004",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 1,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [
+      "The specific subword splits given for BPE and WordPiece are not accurate representations of how those tokenizers would segment 'unbelievable'; the examples are plausible but technically incorrect."
+    ],
+    "recommended_outcome": "resolved",
+    "total_score": 9,
+    "review_required": true,
+    "dialogue_id": "D0005",
+    "judge_model": "openai/gpt-oss-120b"
+  }
+]

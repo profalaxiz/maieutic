@@ -1,0 +1,989 @@
+[
+  {
+    "dialogue_id": "D0009",
+    "scenario_id": "S0009",
+    "topic_id": "T01",
+    "question": "When a tokenizer assigns IDs to words, do you think these IDs reflect how similar the meanings of the words are?",
+    "reference_answer": "Token IDs are vocabulary indices and do not inherently encode semantic similarity.",
+    "student_level": "beginner",
+    "misconception_id": "M005",
+    "misconception": "Token IDs indicate how similar words are.",
+    "scenario_type": "confident_incorrect",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "When a tokenizer assigns IDs to words, do you think these IDs reflect how similar the meanings of the words are?"
+      },
+      {
+        "role": "user",
+        "content": "Yes, I think that similar words get similar IDs, so the IDs tell us about semantic similarity."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Can you think of an example where two words that are very similar in meaning might end up with very different IDs?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe 'big' and 'large'? They mean similar things, but I guess their IDs could be close?"
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Consider token IDs as indices into a vocabulary. Does the numerical distance between two indices necessarily tell us anything about meaning?"
+      },
+      {
+        "role": "user",
+        "content": "No, the indices could be assigned in different ways."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly. Token IDs identify vocabulary entries. Their values do not inherently encode meaning or frequency."
+      },
+      {
+        "role": "user",
+        "content": "Got it. So two synonyms might have very different IDs."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "If two tokens have IDs 42 and 133, can you determine their semantic similarity or frequency from those IDs alone?"
+      },
+      {
+        "role": "user",
+        "content": "No. Both are simply vocabulary indices."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0010",
+    "scenario_id": "S0010",
+    "topic_id": "T01",
+    "question": "When a tokenizer assigns an ID to a word, what do you think that ID represents? Why might it not tell us how similar two words are?",
+    "reference_answer": "Token IDs are vocabulary indices and do not inherently encode semantic similarity.",
+    "student_level": "beginner",
+    "misconception_id": "M005",
+    "misconception": "Token IDs indicate how similar words are.",
+    "scenario_type": "confused_uncertain",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "When a tokenizer assigns an ID to a word, what do you think that ID represents? Why might it not tell us how similar two words are?"
+      },
+      {
+        "role": "user",
+        "content": "I think token IDs show how similar words are because words with similar meaning get close IDs."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Can you give an example of two words that you think would have similar IDs, and explain why you expect that?"
+      },
+      {
+        "role": "user",
+        "content": "Like \"cat\" and \"feline\"—both are animals, so their IDs should be close."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Consider how a dictionary assigns numbers to words. Does the order reflect meaning or something else?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe the order is alphabetical, so \"cat\" and \"feline\" would be far apart."
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Exactly. Token IDs are like dictionary indices: they index the vocabulary set. The mapping is arbitrary; similarity is learned in embeddings, not the ID itself."
+      },
+      {
+        "role": "user",
+        "content": "So the ID itself doesn't encode similarity, but later we embed it into vectors that capture meaning?"
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "If we had tokens 101 for \"cat\" and 205 for \"feline\", would you expect their embeddings to be close?"
+      },
+      {
+        "role": "user",
+        "content": "Their embeddings might be similar if the model learned related representations, but their token IDs do not guarantee this."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0016",
+    "scenario_id": "S0016",
+    "topic_id": "T02",
+    "question": "Can you explain how a word token changes as it passes through a transformer encoder layer?",
+    "reference_answer": "Initial token embeddings are transformed into contextual representations across layers.",
+    "student_level": "beginner",
+    "misconception_id": "M008",
+    "misconception": "A token has the same representation throughout the Transformer.",
+    "scenario_type": "confident_incorrect",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you explain how a word token changes as it passes through a transformer encoder layer?"
+      },
+      {
+        "role": "user",
+        "content": "Sure. A token’s representation stays the same throughout the whole transformer; it just gets processed by each layer, but the embedding vector for that token is fixed."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "What happens to that fixed embedding when you apply the self‑attention mechanism in the first layer?"
+      },
+      {
+        "role": "user",
+        "content": "I think the attention just reuses the same embedding but maybe weighs it differently for each output."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about the mathematical operations that happen inside a layer: linear projections followed by a non‑linearity, then a residual addition. How might those affect the token’s vector?"
+      },
+      {
+        "role": "user",
+        "content": "So you’re saying the linear projections could change the vector, but the residual might bring it back to the original? That seems unlikely."
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Exactly, the linear projections (Wq, Wk, Wv) map the original embedding into query, key, and value spaces. The attention scores weight the value vectors, producing a new vector for the token. After that, a feed‑forward network and a residual connection add the transformed vector back to the original embedding, but the result is a *different* vector because of the nonlinear transformations."
+      },
+      {
+        "role": "user",
+        "content": "I see. So the embedding isn’t constant; it evolves with each layer due to those projections and the nonlinearities."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Suppose we have a sentence “The cat sat.” In layer 2, the token “cat” attends to “sat” more strongly than to “The.” What would the representation of “cat” look like after layer 2 compared to its initial embedding?"
+      },
+      {
+        "role": "user",
+        "content": "After layer 2, the representation of “cat” would be a blend of its original embedding and the information from “sat,” weighted by the attention scores. It would differ from the initial embedding because it now carries contextual info about “sat.”"
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0017",
+    "scenario_id": "S0017",
+    "topic_id": "T02",
+    "question": "Could you tell me how a word token is represented as it moves through the Transformer layers?",
+    "reference_answer": "Initial token embeddings are transformed into contextual representations across layers.",
+    "student_level": "beginner",
+    "misconception_id": "M008",
+    "misconception": "A token has the same representation throughout the Transformer.",
+    "scenario_type": "confused_uncertain",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Could you tell me how a word token is represented as it moves through the Transformer layers?"
+      },
+      {
+        "role": "user",
+        "content": "I think a token keeps the same representation throughout the model; it just gets passed through."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "What happens to the embedding vector when you apply a self‑attention layer? Does the vector change or stay the same?"
+      },
+      {
+        "role": "user",
+        "content": "I guess it stays the same because attention only looks at other tokens, not the token itself."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Imagine a single token “cat” in a sentence. After the first attention layer, the token “cat” might pay more attention to the word “furry.” How might that influence its representation?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe the representation changes to reflect that it’s a furry cat?"
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Exactly. The attention weights combine information from other tokens and produce a new vector for “cat.” That new vector is the token’s contextual representation for that layer. Subsequent layers repeat this process, refining the vector further."
+      },
+      {
+        "role": "user",
+        "content": "So the embedding changes each layer because it incorporates context from other words?"
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Great. Now consider a sentence: “The bank will be closed tomorrow.” For the word “bank,” how would its representation differ after the first and second layers if we look at the context “The bank will be” vs. “closed tomorrow”?"
+      },
+      {
+        "role": "user",
+        "content": "In the first layer, it might still be similar to its original embedding. In the second layer, it would shift to reflect whether it means the financial institution or the riverbank based on the surrounding words."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0022",
+    "scenario_id": "S0022",
+    "topic_id": "T03",
+    "question": "Let’s start by clarifying how self‑attention handles word order. In a Transformer, what signals the model that one token precedes another?",
+    "reference_answer": "Transformers need mechanisms that supply positional information, such as positional embeddings or rotary embeddings.",
+    "student_level": "beginner",
+    "misconception_id": "M011",
+    "misconception": "Self-attention inherently understands token order.",
+    "scenario_type": "confident_incorrect",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Let’s start by clarifying how self‑attention handles word order. In a Transformer, what signals the model that one token precedes another?"
+      },
+      {
+        "role": "user",
+        "content": "I think self‑attention itself knows the order because it looks at all tokens simultaneously, so it can figure out which token comes first."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Good point. If self‑attention processes all tokens at once, how would it distinguish between the sequence \"cat sat\" and the reversed sequence \"sat cat\"?"
+      },
+      {
+        "role": "user",
+        "content": "It would still attend to the same pairs of tokens, just with different positions, but the attention weights might change because the context differs."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Right, the context changes, but notice that attention alone doesn’t inherently encode the fact that \"cat\" is before \"sat\". Imagine two tokens that are identical except for their positions—how could the model tell them apart?"
+      },
+      {
+        "role": "user",
+        "content": "If the tokens are identical, the model would see them the same way. So there must be something extra that tells it which one is first."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly. Transformers need an extra mechanism to inject position information—either positional embeddings added to token embeddings or rotary embeddings that rotate the queries and keys. These give each token a unique positional identity. Without them, self‑attention would treat permutations of the sequence as indistinguishable."
+      },
+      {
+        "role": "user",
+        "content": "So the positional encoding is what actually tells the model the order, not the attention itself."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Great! Suppose we have the sequence \"a b c\". If we apply a positional encoding that adds [0,1,2] to the embeddings, can you predict which token the model would consider first when computing attention for token \"c\"?"
+      },
+      {
+        "role": "user",
+        "content": "Since \"c\" has the highest positional value, the model would see it as coming last, so it would attend more strongly to tokens with lower positions like \"a\" and \"b\"."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0023",
+    "scenario_id": "S0023",
+    "topic_id": "T03",
+    "question": "Can you describe how a transformer processes the sequence of tokens in a sentence?",
+    "reference_answer": "Transformers need mechanisms that supply positional information, such as positional embeddings or rotary embeddings.",
+    "student_level": "beginner",
+    "misconception_id": "M011",
+    "misconception": "Self-attention inherently understands token order.",
+    "scenario_type": "confused_uncertain",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you describe how a transformer processes the sequence of tokens in a sentence?"
+      },
+      {
+        "role": "user",
+        "content": "I think the self‑attention layers automatically figure out the order of words, so we don’t need to add any extra info."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "If the model knows that word A appears before word B, what part of the attention computation would tell it that?"
+      },
+      {
+        "role": "user",
+        "content": "Well, the attention weights are computed from all pairs, so maybe the pattern of weights itself shows the order?"
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Without positional information or position-dependent masking, self-attention can distinguish token content but does not inherently distinguish sequence order."
+      },
+      {
+        "role": "user",
+        "content": "So the model itself can’t tell which token comes first unless we give it that information?"
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Some Transformers add positional vectors to embeddings. Others, such as those using rotary positional embeddings, apply position-dependent rotations to query and key vectors."
+      },
+      {
+        "role": "user",
+        "content": "I see, the positional encoding is like an extra feature that tells the model where each word sits in the sequence."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Suppose we have a two‑word sequence \\'dog\\' and \\'runs\\'. If we give both words the same positional vector, can the model still tell which word comes first?"
+      },
+      {
+        "role": "user",
+        "content": "No, if the positional vectors are identical the model would see them as identical in position, so it wouldn’t know the order."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0039",
+    "scenario_id": "S0039",
+    "topic_id": "T04",
+    "question": "I’d like to understand how you’re thinking about self‑attention in transformers. Could you explain what happens when the model processes a sequence?",
+    "reference_answer": "Causal attention masks prevent access to future tokens.",
+    "student_level": "beginner",
+    "misconception_id": "M020",
+    "misconception": "Self-attention always allows tokens to access future tokens.",
+    "scenario_type": "confident_incorrect",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "I’d like to understand how you’re thinking about self‑attention in transformers. Could you explain what happens when the model processes a sequence?"
+      },
+      {
+        "role": "user",
+        "content": "Sure! In self‑attention, every token looks at all the others, including future tokens, to decide its representation."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "You said that every token can see future tokens. Can you give an example of what might happen if a word at position 3 could access the word at position 5 during language modeling?"
+      },
+      {
+        "role": "user",
+        "content": "If the model could see the future word, it might predict the next word too accurately, but that would mean it’s cheating, right?"
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Exactly, it would be like having a cheat sheet. What do you think might be done to prevent that?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe we could block or mask some connections, so it can’t look ahead?"
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Yes, that’s the idea of a causal or autoregressive mask. In practice we set the attention scores for future positions to a very negative number before the softmax, effectively zeroing their influence. So the token at position 3 only sees tokens 1 and 2. Does that change how you view the attention mechanism?"
+      },
+      {
+        "role": "user",
+        "content": "I think so. It means that the token isn’t really looking at all positions, just the past ones if we apply the mask."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Let’s test this. Suppose we have the sequence \"I love coding\". If we look at the word \"coding\" at position 4, which tokens can it attend to after applying a causal mask?"
+      },
+      {
+        "role": "user",
+        "content": "It can attend to \"I\", \"love\", and itself, but not to any future tokens because there are none beyond position 4."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0040",
+    "scenario_id": "S0040",
+    "topic_id": "T04",
+    "question": "Can you describe how self‑attention works in a transformer block?",
+    "reference_answer": "Causal attention masks prevent access to future tokens.",
+    "student_level": "beginner",
+    "misconception_id": "M020",
+    "misconception": "Self-attention always allows tokens to access future tokens.",
+    "scenario_type": "confused_uncertain",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you describe how self‑attention works in a transformer block?"
+      },
+      {
+        "role": "user",
+        "content": "Sure, I think it lets each token look at every other token, including those that come after it, so the model can use future context."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "What do you think happens when we train a language model to predict the next word in a sentence?"
+      },
+      {
+        "role": "user",
+        "content": "I guess the model would still consider future words because self‑attention is all‑to‑all."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Imagine you want to generate text word by word. Which tokens should the current prediction be able to see?"
+      },
+      {
+        "role": "user",
+        "content": "It should only see the words that have already been generated, not the ones that are still to come."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly. To enforce that, we use a causal or masking mechanism that blocks connections to future tokens during attention. So self‑attention can still attend to all tokens, but the mask forces the model to ignore future ones."
+      },
+      {
+        "role": "user",
+        "content": "Oh, so the attention calculation is the same but we just set the mask to zero for future positions."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Let’s test it. Suppose we have the sentence \"The cat sat on the ___\" and we’re predicting the blank. Which tokens can the model look at?"
+      },
+      {
+        "role": "user",
+        "content": "It can look at \"The\", \"cat\", \"sat\", \"on\", \"the\" but not any tokens that would appear after the blank, like \"mat\" or \"floor\"."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0047",
+    "scenario_id": "S0047",
+    "topic_id": "T05",
+    "question": "Can you explain why you think adding more attention heads always makes a transformer model better?",
+    "reference_answer": "Model performance depends on multiple architectural and training choices, including head dimensions.",
+    "student_level": "beginner",
+    "misconception_id": "M024",
+    "misconception": "Increasing the number of heads always improves performance.",
+    "scenario_type": "confident_incorrect",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you explain why you think adding more attention heads always makes a transformer model better?"
+      },
+      {
+        "role": "user",
+        "content": "I believe that more heads give the model more ways to focus on different parts of the input, so it should always improve performance."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "What might happen if we keep the overall dimensionality of the model constant but split it into many small heads?"
+      },
+      {
+        "role": "user",
+        "content": "Well, each head would have fewer dimensions, so maybe each head would be weaker, but together they could still cover more aspects?"
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about how the dimensionality of each head affects the expressiveness of the linear projections. Imagine two models: one with 8 heads of 64 dimensions each, and another with 16 heads of 32 dimensions each, both with the same total dimension of 512."
+      },
+      {
+        "role": "user",
+        "content": "I guess the 8-head model would have richer representations in each head, while the 16-head model might have more diverse but less detailed attention patterns?"
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Exactly. If the head dimension drops too low, each head may not capture complex patterns. Moreover, training dynamics, regularization, and the dataset size also influence whether more heads help. More heads can hurt if the model overfits or if the heads become redundant."
+      },
+      {
+        "role": "user",
+        "content": "So it's not just the count; the size of each head matters, plus other training factors."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Therefore, increasing head count doesn't automatically improve performance; you need to balance head count, head dimension, and other architectural choices."
+      },
+      {
+        "role": "user",
+        "content": "Got it. The misconception was that more heads = better, but now I see it's about balance."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Imagine a transformer where we double the head count but keep the same total embedding size. What would you predict about its performance on a small dataset versus a large one?"
+      },
+      {
+        "role": "user",
+        "content": "On a small dataset, the increased number of small heads might cause overfitting and hurt performance. On a large dataset, the diversity of heads could help, but only if each head still has enough capacity to learn useful patterns."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0048",
+    "scenario_id": "S0048",
+    "topic_id": "T05",
+    "question": "What do you think happens when we increase the number of attention heads in a transformer?",
+    "reference_answer": "Model performance depends on multiple architectural and training choices, including head dimensions.",
+    "student_level": "beginner",
+    "misconception_id": "M024",
+    "misconception": "Increasing the number of heads always improves performance.",
+    "scenario_type": "confused_uncertain",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "What do you think happens when we increase the number of attention heads in a transformer?"
+      },
+      {
+        "role": "user",
+        "content": "I think the more heads we add, the better the model will perform, because it can look at more parts of the input at once."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Can you give an example of how the dimensions of each head might change when you add more heads?"
+      },
+      {
+        "role": "user",
+        "content": "If we double the number of heads, maybe each head just splits the same amount of features, so they get smaller."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about the total number of model parameters and how the model balances head width against the number of heads. If the total dimensionality stays the same, what happens to each head's size?"
+      },
+      {
+        "role": "user",
+        "content": "Right, so if we keep the total width fixed, adding heads would make each head narrower. That could mean less capacity per head."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly. Increasing heads doesn't always help because each head gets fewer dimensions, which can hurt expressiveness. Performance also depends on training data, regularization, and whether the heads can learn complementary patterns."
+      },
+      {
+        "role": "user",
+        "content": "So more heads can actually reduce performance if each head is too narrow? I didn't see that before."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Suppose we have a model with a total hidden size of 512 and we try 4 heads versus 8 heads. What would be the size of each head in both cases, and why might one choice be better than the other?"
+      },
+      {
+        "role": "user",
+        "content": "With 4 heads, each head would be 128 dimensions. With 8 heads, each head would be 64 dimensions. If the task needs richer representations, 4 heads might be better because each head can capture more complex patterns."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0059",
+    "scenario_id": "S0059",
+    "topic_id": "T06",
+    "question": "Can you describe what you think makes up a Transformer block? I want to understand your current view.",
+    "reference_answer": "Typical Transformer blocks also contain feed-forward networks, normalization and residual connections.",
+    "student_level": "beginner",
+    "misconception_id": "M030",
+    "misconception": "A Transformer block consists only of attention.",
+    "scenario_type": "confident_incorrect",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you describe what you think makes up a Transformer block? I want to understand your current view."
+      },
+      {
+        "role": "user",
+        "content": "Sure. A Transformer block is basically just the attention mechanism. That's all it does."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. If you were to apply that block to a sentence, what would happen after the attention step?"
+      },
+      {
+        "role": "user",
+        "content": "After attention, we just get a weighted sum of the token embeddings and that’s the output. Nothing else."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about how the model keeps the original information and still transforms it. What kind of connection might preserve the original token vector?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe it adds the original vector back? Like a residual?"
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly! After the attention, a residual connection adds the input back to the attention output. Then a layer normalization follows. Finally, a feed‑forward network processes the result before another residual and normalization. All together, they form a single Transformer block."
+      },
+      {
+        "role": "user",
+        "content": "Oh, so it's not just attention; it has normalization, residuals, and a feed‑forward part too."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Great. Suppose we have a Transformer block that takes an input of shape (batch, seq, dim) and runs multi‑head attention, adds the input via a residual, normalizes, then runs a two‑layer feed‑forward network with ReLU, adds another residual, and normalizes again. Would this be a correct description of a typical block?"
+      },
+      {
+        "role": "user",
+        "content": "Yes, that matches what you just explained."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0060",
+    "scenario_id": "S0060",
+    "topic_id": "T06",
+    "question": "Can you describe what components you think make up a Transformer block?",
+    "reference_answer": "Typical Transformer blocks also contain feed-forward networks, normalization and residual connections.",
+    "student_level": "beginner",
+    "misconception_id": "M030",
+    "misconception": "A Transformer block consists only of attention.",
+    "scenario_type": "confused_uncertain",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you describe what components you think make up a Transformer block?"
+      },
+      {
+        "role": "user",
+        "content": "I believe a Transformer block is only the attention part; that's where all the magic happens."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Why do you think that the attention mechanism alone would be enough for the block to function?"
+      },
+      {
+        "role": "user",
+        "content": "Because attention captures relationships between tokens, so that should be enough to transform the input."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about what happens after the attention sublayer before the block finishes. Is there any other processing on the output?"
+      },
+      {
+        "role": "user",
+        "content": "Hmm, maybe there's something else, but I'm not sure what it does."
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "After the attention sublayer, the block typically applies a residual connection, then layer normalization, and finally a position‑wise feed‑forward network before another residual and normalization. Each part has a role: the residual helps gradients flow, normalization stabilizes training, and the feed‑forward expands the representation. So the block isn’t just attention."
+      },
+      {
+        "role": "user",
+        "content": "Okay, so the feed‑forward network and the normalizations are also part of the block. I see how they add to the process."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Imagine you’re building a Transformer block for a language model. You start with an input embedding, apply multi‑head attention, then a feed‑forward network. If you removed the layer normalization after the attention, what effect might that have?"
+      },
+      {
+        "role": "user",
+        "content": "Without the normalization, the activations could become too large or too small, making training unstable and possibly causing gradients to vanish or explode."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0067",
+    "scenario_id": "S0067",
+    "topic_id": "T07",
+    "question": "Can you explain how a Transformer processes a sentence compared to a traditional RNN?",
+    "reference_answer": "Transformers rely primarily on attention and feed-forward operations rather than recurrent hidden-state transitions.",
+    "student_level": "beginner",
+    "misconception_id": "M034",
+    "misconception": "Transformers are recurrent neural networks.",
+    "scenario_type": "confident_incorrect",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you explain how a Transformer processes a sentence compared to a traditional RNN?"
+      },
+      {
+        "role": "user",
+        "content": "Sure. In a Transformer, the data flows sequentially just like in an RNN, and the hidden states are updated step by step."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. When you say the data flows sequentially, does the model need to wait for the previous word’s computation before it can process the next word?"
+      },
+      {
+        "role": "user",
+        "content": "Yes, because the hidden state of the next word depends on the previous word’s hidden state, so the words are handled one after another."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about how self‑attention allows the model to look at all positions at once. What would happen if each token could access every other token without waiting for a prior step?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe it could skip the step‑by‑step updating and read all tokens together?"
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Exactly. In a Transformer, each token generates queries, keys, and values that are compared simultaneously. The attention mechanism aggregates information from all tokens in parallel, so the hidden state for every position is computed at the same time, not sequentially like an RNN. The feed‑forward layers then transform these combined representations independently for each token."
+      },
+      {
+        "role": "user",
+        "content": "So the hidden state transitions that happen in RNNs are replaced by this attention and feed‑forward process? That makes sense."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Imagine we have the sentence \"The cat sat on the mat.\" In a Transformer, can you describe which steps would let the word \"cat\" gather context from \"sat\" and \"mat\"?"
+      },
+      {
+        "role": "user",
+        "content": "The self‑attention would compute a score between \"cat\" and each other word. So \"cat\"’s query would be compared with the keys of \"sat\" and \"mat\", and the resulting weighted sum would include their value vectors, giving \"cat\" context from those words. This happens all at once, not after \"sat\" is processed."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Can a Transformer process positions in a known input sequence in parallel while still generating new tokens sequentially?"
+      },
+      {
+        "role": "user",
+        "content": "Yes. Processing a known sequence can be parallelized, but autoregressive generation predicts new tokens sequentially."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0068",
+    "scenario_id": "S0068",
+    "topic_id": "T07",
+    "question": "Can you describe how a transformer processes a sequence of words? What part of the network do you think is most important for handling dependencies?",
+    "reference_answer": "Transformers rely primarily on attention and feed-forward operations rather than recurrent hidden-state transitions.",
+    "student_level": "beginner",
+    "misconception_id": "M034",
+    "misconception": "Transformers are recurrent neural networks.",
+    "scenario_type": "confused_uncertain",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you describe how a transformer processes a sequence of words? What part of the network do you think is most important for handling dependencies?"
+      },
+      {
+        "role": "user",
+        "content": "I think transformers are basically recurrent neural networks, just with more layers and better weight sharing."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "When you hear the term “recurrent neural network,” what does that usually mean in terms of state and computation?"
+      },
+      {
+        "role": "user",
+        "content": "It usually means there's a hidden state that moves from one time step to the next, right? So I guess transformers must also keep a state for each word."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about how transformers can look at all positions in the input at once. What mechanism lets them weigh the importance of each word relative to every other word?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe it's the attention mechanism? So instead of a hidden state, they calculate weights for each word pair?"
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly. Transformers rely on self‑attention to compute relationships between all token pairs, and then use feed‑forward layers. There's no recurrent hidden‑state transition that propagates over time steps."
+      },
+      {
+        "role": "user",
+        "content": "So the network doesn't have a hidden state that flows through the sequence; it just computes attention scores and then feeds them through a stack of layers?"
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Imagine we have the sentence “The cat sat on the mat.” How would a transformer process this sentence to determine the relationship between “cat” and “mat” without using a hidden state?"
+      },
+      {
+        "role": "user",
+        "content": "It would compute attention scores between all token pairs. For “cat” and “mat,” the attention mechanism would give a certain weight, indicating how much they should influence each other. Those weighted representations are then passed through the feed‑forward layers, so the relationship is captured without any recurrent hidden state."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0077",
+    "scenario_id": "S0077",
+    "topic_id": "T02",
+    "question": "Let’s start by checking what you understand about how tokens are represented in a Transformer. How would you describe the representation of a token as it moves through the layers?",
+    "reference_answer": "Initial token embeddings are transformed into contextual representations across layers.",
+    "student_level": "beginner",
+    "misconception_id": "M008",
+    "misconception": "A token has the same representation throughout the Transformer.",
+    "scenario_type": "challenge_partial",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Let’s start by checking what you understand about how tokens are represented in a Transformer. How would you describe the representation of a token as it moves through the layers?"
+      },
+      {
+        "role": "user",
+        "content": "I think each token keeps the same representation the whole time; the transformer just uses that static embedding for everything."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. If the representation stays the same, what would happen to a word that appears in different contexts, say “bank” in finance vs. river?"
+      },
+      {
+        "role": "user",
+        "content": "Well, maybe it would still look the same because it's the same word. The model might just learn to guess the meaning from other words."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about what happens to the embeddings after the first layer. Do you know what the output of a Transformer layer is called?"
+      },
+      {
+        "role": "user",
+        "content": "Is it another embedding? Maybe just a modified version of the same one?"
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly, after each layer the output is a new vector often called a contextual representation. It depends on the token and its surrounding tokens. So the representation changes layer by layer. Would you agree that the initial embedding is just the starting point?"
+      },
+      {
+        "role": "user",
+        "content": "Yeah, that makes sense. The first embedding is static, but then it gets updated based on context."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Great. Now, consider the sentence: “The cat chased the mouse.” If we look at the token “cat” in the first layer, how might its representation differ from the representation of “cat” in the second layer, assuming the rest of the sentence stays the same?"
+      },
+      {
+        "role": "user",
+        "content": "The first layer representation would be the same for both because it's just the embedding. The second layer would be different because it looks at the other words like ‘chased’ and ‘mouse’."
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0078",
+    "scenario_id": "S0078",
+    "topic_id": "T02",
+    "question": "Let’s start by clarifying how tokens are represented in a Transformer. Could you explain what a token embedding looks like at the very beginning of the network?",
+    "reference_answer": "Initial token embeddings are transformed into contextual representations across layers.",
+    "student_level": "beginner",
+    "misconception_id": "M008",
+    "misconception": "A token has the same representation throughout the Transformer.",
+    "scenario_type": "challenge_unresolved",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Let’s start by clarifying how tokens are represented in a Transformer. Could you explain what a token embedding looks like at the very beginning of the network?"
+      },
+      {
+        "role": "user",
+        "content": "Sure. I think each token gets a fixed embedding vector that stays the same through the whole Transformer. The embedding just maps the token to a vector and that vector is used everywhere."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. So you’re saying that once the token has been mapped to that vector, nothing changes it later on?"
+      },
+      {
+        "role": "user",
+        "content": "Exactly. The embedding is the token’s identity, so it should stay constant across layers."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Consider what happens when the Transformer processes a sentence like \"The cat sat on the mat.\" Do you think the word \"cat\" would look identical in the first and last layer?"
+      },
+      {
+        "role": "user",
+        "content": "I suppose it would. The word is still \"cat\"; its embedding should represent that word the same way everywhere."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "If we look at the hidden state for \"cat\" after several layers, would you expect it to incorporate information about the surrounding words?"
+      },
+      {
+        "role": "user",
+        "content": "Well, maybe a bit, but I still think the core embedding is unchanged. The context just adds a small tweak, but the main vector is the same."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "The embedding you get from the embedding matrix is just the starting point. As the token moves through each Transformer layer, self‑attention and feed‑forward operations modify it. The output after each layer is a *contextualized* representation that depends on the entire sequence, not just the original embedding. Think of the initial vector as a seed that gets watered and shaped by the layers. Do you see how the same token could end up with a different vector later?"
+      },
+      {
+        "role": "user",
+        "content": "I guess the layers can change it, but I still feel the core is the same."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Let’s test this. Imagine a very small Transformer with only two layers. The input sequence is \"A B A\" and the embedding for \"A\" is [1, 0], for \"B\" is [0, 1]. After the first self‑attention layer, the representation for the middle token \"B\" becomes [0.5, 0.5]. After the second layer, the representation for the first token \"A\" becomes [0.4, 0.6]. Based on these numbers, does the representation for the first \"A\" change across layers? What would be its value after the second layer?"
+      },
+      {
+        "role": "user",
+        "content": "Uh, I think it would stay [1, 0] because that’s the embedding, right?"
+      }
+    ],
+    "outcome": "unresolved"
+  }
+]

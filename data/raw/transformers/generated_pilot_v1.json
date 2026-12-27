@@ -1,0 +1,188 @@
+[
+  {
+    "dialogue_id": "D0001",
+    "scenario_id": "S0001",
+    "topic_id": "T04",
+    "question": "Can self-attention consider distant tokens?",
+    "reference_answer": "Self-attention allows a token to attend to distant tokens permitted by the attention mask.",
+    "student_level": "beginner",
+    "misconception_id": "M016",
+    "misconception": "Self-attention only considers the immediately preceding token.",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Which other tokens can a token attend to?"
+      },
+      {
+        "role": "user",
+        "content": "Only the previous token."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "In the sentence 'The animal was tired because it had been running', which earlier word helps you understand what 'it' refers to?"
+      },
+      {
+        "role": "user",
+        "content": "The word animal."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Would attending only to the immediately preceding token provide that information?"
+      },
+      {
+        "role": "user",
+        "content": "No. It would need to attend to more distant tokens."
+      }
+    ],
+    "outcome": "resolved",
+    "scenario_type": "confident_incorrect",
+    "source": "manual"
+  },
+  {
+    "dialogue_id": "D0002",
+    "scenario_id": "S0002",
+    "topic_id": "T01",
+    "question": "Is a token always the same as a word?",
+    "reference_answer": "No. A token is a unit produced by the tokenizer, which can be a whole word, part of a word, a character, punctuation or a special symbol, depending on the tokenization method and vocabulary.",
+    "student_level": "beginner",
+    "misconception_id": "M001",
+    "misconception": "Each word is always exactly one token.",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "When a tokenizer processes a sentence, how many tokens does each word become?"
+      },
+      {
+        "role": "user",
+        "content": "Exactly one. A token is just a word."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Suppose a tokenizer's vocabulary contains 'play' and 'ing' but not 'playing'. How could it represent the word 'playing'?"
+      },
+      {
+        "role": "user",
+        "content": "It could split it into 'play' and 'ing'."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "In that case, how many words and how many tokens are there, and what does this tell you about your first answer?"
+      },
+      {
+        "role": "user",
+        "content": "There is one word but two tokens, so a token is not always a whole word."
+      }
+    ],
+    "outcome": "resolved",
+    "scenario_type": "confident_incorrect",
+    "source": "manual"
+  },
+  {
+    "dialogue_id": "D0003",
+    "scenario_id": "S0003",
+    "topic_id": "T01",
+    "question": "Can you describe what a token is in the context of natural language processing?",
+    "reference_answer": "A token can represent a word, subword, character, punctuation or special symbol.",
+    "student_level": "beginner",
+    "misconception_id": "M001",
+    "misconception": "Each word is always exactly one token.",
+    "scenario_type": "confused_uncertain",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you describe what a token is in the context of natural language processing?"
+      },
+      {
+        "role": "user",
+        "content": "I think a token is just a word; each word is always one token."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "What happens if a word contains punctuation or is made of multiple subwords? How would that affect tokenization?"
+      },
+      {
+        "role": "user",
+        "content": "I'm not sure; maybe punctuation would be separate tokens, but I still think each word is a token."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about how some models split words into smaller parts, like \"unhappiness\" might become \"un\", \"happi\", \"ness\"."
+      },
+      {
+        "role": "user",
+        "content": "So a token can be part of a word? That explains subword tokenization, but I still don't get how punctuation or symbols are tokens."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly—tokens can be words, subwords, single characters, punctuation, or special symbols. The tokenizer decides based on the chosen scheme. For example, in WordPiece, \"unhappiness\" splits into subwords, and the period \".\" becomes its own token."
+      },
+      {
+        "role": "user",
+        "content": "I see, so tokens are variable units depending on the tokenizer; I was too focused on whole words."
+      }
+    ],
+    "outcome": "resolved"
+  },
+  {
+    "dialogue_id": "D0004",
+    "scenario_id": "S0004",
+    "topic_id": "T01",
+    "question": "What do you think determines how a language model breaks text into tokens?",
+    "reference_answer": "Different models can use different tokenization algorithms and vocabularies.",
+    "student_level": "beginner",
+    "misconception_id": "M002",
+    "misconception": "All language models use the same tokenizer.",
+    "scenario_type": "confident_incorrect",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "What do you think determines how a language model breaks text into tokens?"
+      },
+      {
+        "role": "user",
+        "content": "All language models use the same tokenizer, because they all need to split text in the same way."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Can you think of any reasons why different models might choose different tokenization strategies?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe because different models have different training data, but I still think the tokenizer is the same."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Consider how subword units like byte‑pair encoding and wordpiece differ. Also think about how the size of the vocabulary influences tokenization."
+      },
+      {
+        "role": "user",
+        "content": "So the tokenizer could be different, but the text still ends up the same tokens?"
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Actually, the tokenizer itself can be different: GPT‑2 uses Byte‑Pair Encoding, BERT uses WordPiece, and others use SentencePiece. These algorithms produce different vocabularies and split sentences differently. Because of that, the same word can become different tokens in different models."
+      },
+      {
+        "role": "user",
+        "content": "I see, so the tokenization depends on the algorithm and vocabulary chosen by the model, not a universal tokenization."
+      }
+    ],
+    "outcome": "partially_resolved"
+  }
+]

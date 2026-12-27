@@ -1,0 +1,1062 @@
+[
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 1
+    },
+    "issues": [
+      "The recorded outcome is \"resolved\" but the student has only indicated that distant tokens are needed; they have not explicitly stated that self‑attention can attend to distant tokens, so the resolution is not fully demonstrated."
+    ],
+    "recommended_outcome": "partially_resolved",
+    "total_score": 9,
+    "review_required": true,
+    "dialogue_id": "D0001",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0002",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "partially_resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0003",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0004",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [
+      "The student's example of token splits for BPE and WordPiece is inaccurate (BPE does not use '##' prefixes and the specific subword segmentation shown is not guaranteed). The tutor did not correct this factual error.",
+      "The tutor's pedagogical approach was generally good, but failing to address the student's incorrect tokenization example missed an opportunity to reinforce correct knowledge.",
+      "The recorded outcome 'resolved' is not supported by the student's demonstrated understanding, as they still hold an inaccurate view of how tokenizers split words."
+    ],
+    "recommended_outcome": "partially_resolved",
+    "scores": {
+      "answer_leakage": 2,
+      "factual_correctness": 1,
+      "outcome_consistency": 0,
+      "pedagogical_quality": 1,
+      "student_realism": 2
+    },
+    "total_score": 6,
+    "review_required": true,
+    "dialogue_id": "D0005",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0006",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0007",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 1
+    },
+    "issues": [
+      "The recorded outcome is \"resolved\" but the student has not yet demonstrated independent understanding; they only provided speculative subword splits without confirming correctness."
+    ],
+    "recommended_outcome": "partially_resolved",
+    "total_score": 9,
+    "review_required": true,
+    "dialogue_id": "D0008",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "answer_leakage": 2,
+      "factual_correctness": 2,
+      "outcome_consistency": 2,
+      "pedagogical_quality": 2,
+      "student_realism": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0009",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0010",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0011",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0012",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0013",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "answer_leakage": 2,
+      "factual_correctness": 2,
+      "outcome_consistency": 2,
+      "pedagogical_quality": 2,
+      "student_realism": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0014",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0015",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0016",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0017",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0018",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0019",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0020",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0021",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0022",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 1
+    },
+    "issues": [
+      "The recorded outcome is \"resolved\", but the student only demonstrated understanding of positional encodings via a verification question and has not independently described the full transformer processing pipeline, so the outcome is not fully supported."
+    ],
+    "recommended_outcome": "partially_resolved",
+    "total_score": 9,
+    "review_required": true,
+    "dialogue_id": "D0023",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0024",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0025",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0026",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0027",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0028",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0029",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0030",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "answer_leakage": 2,
+      "factual_correctness": 2,
+      "outcome_consistency": 2,
+      "pedagogical_quality": 2,
+      "student_realism": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0031",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0032",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0033",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "answer_leakage": 2,
+      "factual_correctness": 2,
+      "outcome_consistency": 2,
+      "pedagogical_quality": 2,
+      "student_realism": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0034",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0035",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0036",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "answer_leakage": 2,
+      "factual_correctness": 2,
+      "outcome_consistency": 2,
+      "pedagogical_quality": 2,
+      "student_realism": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0037",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0038",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0039",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0040",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0041",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0042",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0043",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0044",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0045",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0046",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0047",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0048",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0049",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0050",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0051",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0052",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0053",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0054",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0055",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0056",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0057",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0058",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0059",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0060",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0061",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0062",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0063",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0064",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0065",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0066",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0067",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0068",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0069",
+    "judge_model": "openai/gpt-oss-120b"
+  },
+  {
+    "scores": {
+      "factual_correctness": 2,
+      "pedagogical_quality": 2,
+      "answer_leakage": 2,
+      "student_realism": 2,
+      "outcome_consistency": 2
+    },
+    "issues": [],
+    "recommended_outcome": "resolved",
+    "total_score": 10,
+    "review_required": false,
+    "dialogue_id": "D0070",
+    "judge_model": "openai/gpt-oss-120b"
+  }
+]

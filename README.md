@@ -1,5 +1,6 @@
 
 # Maieutic
+**Built with Qwen.**
 
 *Guiding reasoning, not giving answers.*
 
@@ -63,6 +64,8 @@ and 35 misconceptions in Transformer fundamentals.
 
 Dataset splits are grouped by misconception to reduce
 information leakage between training and evaluation.
+For dataset provenance, preprocessing details and
+acknowledgments, see the [dataset documentation](data/README.md).
 
 ## Models
 
@@ -165,6 +168,17 @@ and documented for future optimization.
 - Held-out response evaluation
 - Model merging and GGUF quantization
 - Local deployment and integration testing
+
+## Third-Party Models
+
+Maieutic SFT v1 is based on
+[Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct).
+
+The base model is subject to the
+[Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE).
+
+Pretrained weights, merged checkpoints and fine tuned model
+weights are not distributed in this repository.
 
 
 ## Technologies

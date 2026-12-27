@@ -1,0 +1,1001 @@
+[
+  {
+    "dialogue_id": "D0071",
+    "scenario_id": "S0071",
+    "topic_id": "T01",
+    "question": "Can you tell me what you think a token is in the context of language models?",
+    "reference_answer": "A token can represent a word, subword, character, punctuation or special symbol.",
+    "student_level": "beginner",
+    "misconception_id": "M001",
+    "misconception": "Each word is always exactly one token.",
+    "scenario_type": "challenge_partial",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you tell me what you think a token is in the context of language models?"
+      },
+      {
+        "role": "user",
+        "content": "I think each word is always exactly one token, so when the model sees a sentence it just splits it into words."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "If you had the word \"unbelievable\", would that be one token or could it be split further?"
+      },
+      {
+        "role": "user",
+        "content": "I guess it would still be one token because it's a single word."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "In many tokenizers, \"unbelievable\" might actually be broken into subwords like \"un\" + \"##bel\" + \"##ievable\". Tokens can represent parts of a word, not just whole words."
+      },
+      {
+        "role": "user",
+        "content": "Oh, so a single word can become multiple tokens. But then how does the model keep track of the original word?"
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "The tokenizer records the order of tokens and the model reconstructs the text by joining them. Punctuation, special symbols, or even single characters can also be tokens. Think of tokens as the smallest units the model can process, which may be words, subwords, characters, or symbols."
+      },
+      {
+        "role": "user",
+        "content": "I see the concept, but I'm still not sure how it works for something like a hashtag or emoji."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Suppose the text is \"#OpenAI 😊\". Which tokens might the tokenizer produce for this sentence?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe it would split the hashtag into two tokens like \"#Open\" and \"AI\" and then treat the emoji as another token, so there would be three tokens in total."
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0072",
+    "scenario_id": "S0072",
+    "topic_id": "T01",
+    "question": "Can you tell me what a token is when a language model processes text?",
+    "reference_answer": "A token can represent a word, subword, character, punctuation or special symbol.",
+    "student_level": "beginner",
+    "misconception_id": "M001",
+    "misconception": "Each word is always exactly one token.",
+    "scenario_type": "challenge_unresolved",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you tell me what a token is when a language model processes text?"
+      },
+      {
+        "role": "user",
+        "content": "A token is just a word. Every time the model sees a word, that's one token."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "What would happen if the model saw a word like \"unbelievable\"? Would it still be one token?"
+      },
+      {
+        "role": "user",
+        "content": "Yes, I think it would still be a single token, because it's a word."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Consider how the model handles very long or rare words. Sometimes it splits them into smaller pieces. Think about what might be used to represent those pieces."
+      },
+      {
+        "role": "user",
+        "content": "Maybe it splits it into smaller words? Like \"un\" and \"believable\"?"
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "If we had the word \"cat\", which is common, would it always stay as one token? What about a punctuation mark, say a comma after \"cat\"?"
+      },
+      {
+        "role": "user",
+        "content": "The comma might be another token, but the word itself would stay one token."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Actually, a token can be a whole word, part of a word, a single character, punctuation, or even a special symbol. For example, the comma is a separate token, and a long word like \"antidisestablishmentarianism\" could be split into subword tokens like \"anti\", \"dis\", \"establish\", \"ment\", \"arian\", \"ism\". Each of those parts is a token."
+      },
+      {
+        "role": "user",
+        "content": "I didn't realize that. But I still think each word should be one token because that's how I learned it."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Let’s try a new example. Imagine the text: \"Hello, world!\" How many tokens do you think the model would assign to this phrase, and why?"
+      },
+      {
+        "role": "user",
+        "content": "It would be three tokens: one for \"Hello\", one for the comma, and one for \"world\"."
+      }
+    ],
+    "outcome": "unresolved"
+  },
+  {
+    "dialogue_id": "D0079",
+    "scenario_id": "S0079",
+    "topic_id": "T03",
+    "question": "Can you explain what you think happens inside a self‑attention layer when it processes a sequence of tokens?",
+    "reference_answer": "Transformers need mechanisms that supply positional information, such as positional embeddings or rotary embeddings.",
+    "student_level": "beginner",
+    "misconception_id": "M011",
+    "misconception": "Self-attention inherently understands token order.",
+    "scenario_type": "challenge_partial",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you explain what you think happens inside a self‑attention layer when it processes a sequence of tokens?"
+      },
+      {
+        "role": "user",
+        "content": "I think self‑attention automatically captures the order of tokens because it looks at all pairs and assigns weights. If the attention heads see the whole sequence, they should know which token comes first."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting! Suppose we have two sentences: \"The cat sat.\" and \"Cat the sat.\" If the model only uses self‑attention without any additional information, how would it differentiate which word should be considered the subject in each sentence?"
+      },
+      {
+        "role": "user",
+        "content": "I guess it would still focus on the word \"cat\" because that’s the important noun. The attention might ignore the order and just pick the word with the highest weight."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about how attention weights are computed. They depend on the dot product of query and key vectors. If the model has no positional cues, the query for \"cat\" and the key for \"cat\" are identical in both sentences. What would you add to the input to signal the model that the first sentence has \"cat\" after \"the\"?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe I could add a number to each word that shows its position, like a 1, 2, 3? That way the model would know \"the\" is first, \"cat\" second."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly—adding position‑dependent signals like positional embeddings or rotary embeddings provides that extra information. But remember, the attention computation still uses the same dot products; the position signals just change the representations. Do you see why just having the words might not be enough?"
+      },
+      {
+        "role": "user",
+        "content": "Yeah, because the dot product between identical words would give the same weight in both sentences. Adding position helps differentiate them."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Great! Now, consider this short sequence: token IDs [12, 7, 3], where 12 is \"The\", 7 is \"cat\", and 3 is \"sat\". If we use sinusoidal positional embeddings, what would be the positional embedding for position 2 (the word \"cat\")? Assume the embedding dimension is 4, and the formula is: PE(pos, 2i)=sin(pos/10000^(2i/dim)), PE(pos, 2i+1)=cos(pos/10000^(2i/dim))."
+      },
+      {
+        "role": "user",
+        "content": "Um, I think for position 2, the first component would be sin(2/10000^(0)) which is sin(2)=0.91. The second would be cos(2)= -0.42. For the next pair, I’d get sin(2/10000^(1)) which is tiny, like 0.0002, and cos(2/10000^(1)) also tiny. So the embedding is roughly [0.91, -0.42, 0.0002, 0.0002]."
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0080",
+    "scenario_id": "S0080",
+    "topic_id": "T03",
+    "question": "Can you explain how a transformer model knows the order of tokens in a sentence?",
+    "reference_answer": "Transformers need mechanisms that supply positional information, such as positional embeddings or rotary embeddings.",
+    "student_level": "beginner",
+    "misconception_id": "M011",
+    "misconception": "Self-attention inherently understands token order.",
+    "scenario_type": "challenge_unresolved",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you explain how a transformer model knows the order of tokens in a sentence?"
+      },
+      {
+        "role": "user",
+        "content": "I think the self‑attention mechanism itself understands the order. Since the attention scores are computed over all token pairs, it can figure out which token comes first and which comes later."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. If self‑attention alone knows the order, what would happen if you shuffled the tokens before feeding them to the transformer? Would it still generate the correct meaning?"
+      },
+      {
+        "role": "user",
+        "content": "I guess it would still work because the attention can still compare all tokens, even if they're shuffled. The model just looks at relationships, so the order shouldn't matter."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about a simple example: the sentence “The cat sat on the mat.” If we reverse the tokens to “mat the on sat cat The,” what would the attention heads see? Can they infer that the cat is the subject just from pairwise comparisons?"
+      },
+      {
+        "role": "user",
+        "content": "Hmm, the attention heads would see that 'cat' is near 'sat', but they wouldn't know that 'cat' should be the subject. Maybe they can still learn a pattern, but I'm not sure."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Self‑attention alone only captures pairwise relationships. Without additional signals, it cannot distinguish the first token from the last. Transformers therefore add explicit positional information—either learned positional embeddings or sinusoidal ones—to each token vector before the attention layers. This tells the model which position a token occupies."
+      },
+      {
+        "role": "user",
+        "content": "Oh, so the model has to get positional info added on top of the word embeddings. That makes sense—otherwise, shuffling would break the meaning."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Consider the sentence “She gave him a book.” If the transformer only used self‑attention without any positional encoding, could it correctly predict that 'she' is the subject, 'gave' is the verb, and 'book' is the object? Explain your reasoning."
+      },
+      {
+        "role": "user",
+        "content": "No, because without positional signals it can't tell which token is the subject and which is the object. It would treat all token pairs equally, so it wouldn't know that 'she' comes before 'gave' and 'book' comes after 'him'."
+      }
+    ],
+    "outcome": "unresolved"
+  },
+  {
+    "dialogue_id": "D0082",
+    "scenario_id": "S0082",
+    "topic_id": "T03",
+    "question": "Let’s check your understanding of how Transformers handle positional information. Could you explain why a Transformer might need to know the order of tokens in a sentence?",
+    "reference_answer": "Transformers can use sinusoidal, learned, rotary and other positional mechanisms.",
+    "student_level": "beginner",
+    "misconception_id": "M013",
+    "misconception": "All Transformers use sinusoidal positional encoding.",
+    "scenario_type": "challenge_unresolved",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Let’s check your understanding of how Transformers handle positional information. Could you explain why a Transformer might need to know the order of tokens in a sentence?"
+      },
+      {
+        "role": "user",
+        "content": "I think Transformers always use sinusoidal positional encoding to remember the order of tokens."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. If every Transformer uses the same sinusoidal scheme, what would happen if we trained a model on very short sentences versus very long sequences? How might the positional signals differ?"
+      },
+      {
+        "role": "user",
+        "content": "Since sinusoidal positions are fixed, the model would just get the same patterns for every length, so it should work fine. The length doesn’t really change the encoding."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Consider that some models adapt their positional signals during training. Can you think of a scenario where learning positional vectors could be more useful than using a fixed formula?"
+      },
+      {
+        "role": "user",
+        "content": "Maybe if the tokenizer splits words differently, the fixed positions might not align with the actual words. Learned positions could adjust for that."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "What about rotation-based or relative positional encodings? Have you heard of those?"
+      },
+      {
+        "role": "user",
+        "content": "No, I haven’t. I still think sinusoidal is the only thing used."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Actually, Transformers can employ several positional encoding strategies. Learned positional embeddings, rotary (RoFormer) encodings, relative position bias, and even absolute positional tokens are all common. The choice depends on the architecture and dataset. Sinusoidal is just one option, not a universal requirement."
+      },
+      {
+        "role": "user",
+        "content": "But I thought the literature always mentioned sinusoidal. Maybe it’s just the most popular."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Suppose we have a Transformer-based language model that uses rotary positional encoding. If we feed it the sequence \"The cat sat\" and later the sequence \"The cat sat on the mat\", how would the positional encodings for the word \"cat\" differ between the two inputs?"
+      },
+      {
+        "role": "user",
+        "content": "Since it's rotary, the position of \"cat\" would be the same in both sequences."
+      }
+    ],
+    "outcome": "unresolved"
+  },
+  {
+    "dialogue_id": "D0085",
+    "scenario_id": "S0085",
+    "topic_id": "T04",
+    "question": "I’d like to check what you understand about the role of queries, keys, and values in the self‑attention mechanism. Could you explain why we need all three components?",
+    "reference_answer": "Queries, keys and values are generally produced using different learned projections.",
+    "student_level": "beginner",
+    "misconception_id": "M017",
+    "misconception": "Queries, keys and values are identical.",
+    "scenario_type": "challenge_partial",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "I’d like to check what you understand about the role of queries, keys, and values in the self‑attention mechanism. Could you explain why we need all three components?"
+      },
+      {
+        "role": "user",
+        "content": "I think they’re just the same thing—each token just copies its own vector, so queries, keys, and values are identical."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. If queries, keys, and values were identical, how would the attention scores change when a token is compared to another token in the same sequence?"
+      },
+      {
+        "role": "user",
+        "content": "They would still compare the same vectors, so the scores would just be self‑similarity. That would make everything trivial, right?"
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Right, but remember that attention is used to mix information from different positions. If every position used the same vector for all three roles, what would happen to the weighted sum?"
+      },
+      {
+        "role": "user",
+        "content": "It would just be the original vector again, so nothing would change. That sounds wrong."
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Exactly. To allow a token to decide how much of another token’s content to include, we project each token representation into three different spaces: query, key, and value. These projections are learned so that the query can attend to relevant keys and the value provides the information to combine. Think of it like each token has a *question* (query), a *reference* (key), and an *answer* (value). They’re not identical."
+      },
+      {
+        "role": "user",
+        "content": "So the query, key, and value are different vectors derived from the same input token?"
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Suppose we have a sequence of three tokens, represented by vectors (x_1, x_2, x_3). The model learns weight matrices (W_Q, W_K, W_V). Compute the query for token 2 as (q_2 = W_Q x_2), the key for token 1 as (k_1 = W_K x_1), and the value for token 3 as (v_3 = W_V x_3). If (W_Q = W_K = W_V) and all matrices are identity, would the attention output for token 2 be different from its input?"
+      },
+      {
+        "role": "user",
+        "content": "If all matrices are identity, then (q_2 = x_2), (k_1 = x_1), (v_3 = x_3). The attention would still mix (x_1, x_2, x_3), so token 2 could change. But I think if all three are the same, the output might be the same as the input."
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0086",
+    "scenario_id": "S0086",
+    "topic_id": "T04",
+    "question": "Can you explain what you think happens to the queries, keys, and values when a transformer processes a token?",
+    "reference_answer": "Queries, keys and values are generally produced using different learned projections.",
+    "student_level": "beginner",
+    "misconception_id": "M017",
+    "misconception": "Queries, keys and values are identical.",
+    "scenario_type": "challenge_unresolved",
+    "source": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Can you explain what you think happens to the queries, keys, and values when a transformer processes a token?"
+      },
+      {
+        "role": "user",
+        "content": "Sure. When a transformer looks at a token, it just takes that token and makes the queries, keys, and values all the same. They’re identical for each position."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. If you have a sentence like \"The cat sat on the mat,\" what would the query for the word \"cat\" look like if you followed that rule?"
+      },
+      {
+        "role": "user",
+        "content": "It would just be the embedding for \"cat\" again. So the query, key, and value for \"cat\" would all be the same vector."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about how the attention score is computed. It involves a dot product between a query and a key. What might happen if every query were identical to every key?"
+      },
+      {
+        "role": "user",
+        "content": "If they’re all the same, the dot product would be the same for every pair, so every token would get the same attention weight."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Exactly. That would mean the model can’t learn to focus on specific tokens. Transformers actually use three different linear layers to project the original token embeddings into separate query, key, and value spaces. This lets the model compute meaningful similarity scores. Would you agree that they’re not identical?"
+      },
+      {
+        "role": "user",
+        "content": "I guess so, but I still think they’re basically the same because they start from the same embedding."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Let’s test this idea. Suppose we have a hidden dimension of 4 and a token embedding vector for \"dog\" is [0.2, 0.5, -0.1, 0.3]. If the query projection matrix is [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]] (identity), the key projection is [[0,1,0,0],[0,0,1,0],[0,0,0,1],[1,0,0,0]] (a left shift), and the value projection is [[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1]] (swap second and third). What would be the query, key, and value vectors for \"dog\"?"
+      },
+      {
+        "role": "user",
+        "content": "Okay, for the query it’s just the same [0.2, 0.5, -0.1, 0.3]. For the key, shifting left gives [0.5, -0.1, 0.3, 0.2]. And for the value, swapping second and third gives [0.2, -0.1, 0.5, 0.3]. So they’re not the same."
+      }
+    ],
+    "outcome": "unresolved"
+  },
+  {
+    "dialogue_id": "D0087",
+    "scenario_id": "S0087",
+    "topic_id": "T04",
+    "question": "Go ahead — walk me through what you think happens to the raw scores when they go through the softmax function.",
+    "reference_answer": "Softmax produces a normalized distribution of attention weights over permitted tokens.",
+    "student_level": "beginner",
+    "misconception_id": "M019",
+    "misconception": "Softmax selects only the most relevant token.",
+    "scenario_type": "challenge_partial",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Go ahead — walk me through what you think happens to the raw scores when they go through the softmax function."
+      },
+      {
+        "role": "user",
+        "content": "Yeah, I think I get it. So after you compute the Q·K^T scores, softmax picks out the most relevant token, right? Like it just chooses the one with the highest score and you use that one."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. If softmax were truly selecting a single token, what would the output of softmax look like as a vector — how many non-zero entries would it have?"
+      },
+      {
+        "role": "user",
+        "content": "Um... I guess the other ones are like... set to zero? I'm not totally sure. Like, softmax is basically an argmax but made differentiable, so it just gives you the top one?"
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Yes, that's exactly right. Softmax maps a vector of real-valued scores to a probability distribution: every entry is positive and they sum to one. So think about that — if you have 50 permitted tokens in the context, how many entries in the attention weight vector are non-zero?"
+      },
+      {
+        "role": "user",
+        "content": "Okay so if it's not just one entry... it's like a probability distribution? Because I remember reading that attention weights are probabilities and they sum to 1? I think?"
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Exactly. Softmax is a differentiable relaxation over the full set of permitted tokens, not a selection mechanism. The attention output is the weighted sum of all permitted value vectors, where each weight is the normalized exponential of its score. No token is hard-excluded by softmax itself — that's the role of the mask, which is a separate concern."
+      },
+      {
+        "role": "user",
+        "content": "All of them? So even the irrelevant ones get some tiny weight? Then the attention output is a weighted average of all the value vectors?"
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Your arithmetic is correct, and you've clearly internalized that softmax produces a full distribution rather than a hard selection. But consider the phrase 'a tiny bit of noise' — in a stacking of many attention layers, those 0.11 and 0.08 weights are not negligible; they compose and reshape the representation at each layer. Is there a risk that calling them 'noise' leads you to underestimate their cumulative effect?"
+      },
+      {
+        "role": "user",
+        "content": "Okay so if I have four tokens with raw scores [2.0, 0.5, 0.5, -1.0], softmax gives me weights like 0.7, 0.11, 0.11, 0.08 — and the output is basically the first token's value vector with a tiny bit of noise from the others mixed in."
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0089",
+    "scenario_id": "S0089",
+    "topic_id": "T05",
+    "question": "That implies they perform identical calculations. What role do the learnable projection weights play in differentiating them?",
+    "reference_answer": "Different learned projections allow heads to capture different relationships.",
+    "student_level": "beginner",
+    "misconception_id": "M021",
+    "misconception": "All attention heads learn identical relationships.",
+    "scenario_type": "challenge_partial",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "That implies they perform identical calculations. What role do the learnable projection weights play in differentiating them?"
+      },
+      {
+        "role": "user",
+        "content": "Do all attention heads just compute the exact same Q, K, V matrices?"
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Think of 8-dimensional vectors. If Head 1 focuses on grammar and Head 2 on distance, are their unique projections producing identical outputs?"
+      },
+      {
+        "role": "user",
+        "content": "I know they are weights, but I still think they all end up finding the same patterns."
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Exactly. Parallel heads allow diverse subspaces. Let's verify: if Head A detects syntactic structure, what specific relationship might Head B isolate?"
+      },
+      {
+        "role": "user",
+        "content": "Ooh, so different projections extract different relationships. That explains why we need multiple heads instead of one huge one."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Correct that heads are distinct. Yet assuming they always isolate different concepts is an overgeneralization; some may correlate, but the architecture allows variation."
+      },
+      {
+        "role": "user",
+        "content": "Maybe syntax again? I’m not totally sure it actually learns something completely different from Head A every time."
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0090",
+    "scenario_id": "S0090",
+    "topic_id": "T05",
+    "question": "Good question. Before answering, describe what happens to the query, key, and value matrices within a single head.",
+    "reference_answer": "Different learned projections allow heads to capture different relationships.",
+    "student_level": "beginner",
+    "misconception_id": "M021",
+    "misconception": "All attention heads learn identical relationships.",
+    "scenario_type": "challenge_unresolved",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Good question. Before answering, describe what happens to the query, key, and value matrices within a single head."
+      },
+      {
+        "role": "user",
+        "content": "Do all attention heads learn exactly the same relationships? I'm confused since they process the same tokens."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Consider that each head has distinct learned weight matrices for Q, K, and V. How would varying these matrices change the dots products?"
+      },
+      {
+        "role": "user",
+        "content": "The same input tokens feed each head, so the attention scores and weights look identical to me."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Different projection vectors allow heads to focus on different linguistic patterns, like syntax versus semantics. Do you account for these projections?"
+      },
+      {
+        "role": "user",
+        "content": "I still think the input determines the output, so the heads just look at the same words."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Let's test that. If head A projected words to prioritize 'I' and head B to prioritize 'loved', would they output the same attention weights?"
+      },
+      {
+        "role": "user",
+        "content": "No, the head index doesn't change the math. It's the same set of words, so the relationships should be copies."
+      }
+    ],
+    "outcome": "unresolved"
+  },
+  {
+    "dialogue_id": "D0091",
+    "scenario_id": "S0091",
+    "topic_id": "T05",
+    "question": "Interesting. When you have multiple heads, how do you combine them for the next layer?",
+    "reference_answer": "Head outputs are typically concatenated and combined using an output projection.",
+    "student_level": "beginner",
+    "misconception_id": "M025",
+    "misconception": "Multi-head attention returns one independent final output per head.",
+    "scenario_type": "challenge_partial",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Interesting. When you have multiple heads, how do you combine them for the next layer?"
+      },
+      {
+        "role": "user",
+        "content": "Does each attention head just output a different final vector?"
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Averaging loses directionality. What operation preserves the unique information from each head?"
+      },
+      {
+        "role": "user",
+        "content": "I think we just take the average of all outputs."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Yes. After concatenation, what final transformation ensures the dimension matches the input?"
+      },
+      {
+        "role": "user",
+        "content": "Oh, so we concatenate them first?"
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Got it. How would you describe the shape change from heads to output?"
+      },
+      {
+        "role": "user",
+        "content": "Okay, just a linear layer. But I still mix up the dimensions."
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0093",
+    "scenario_id": "S0093",
+    "topic_id": "T06",
+    "question": "Interesting question. What do you think is the standard FFN doing to those inputs?",
+    "reference_answer": "The standard Transformer feed-forward network processes each token representation independently.",
+    "student_level": "beginner",
+    "misconception_id": "M026",
+    "misconception": "The standard feed-forward network exchanges information between tokens.",
+    "scenario_type": "challenge_partial",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Interesting question. What do you think is the standard FFN doing to those inputs?"
+      },
+      {
+        "role": "user",
+        "content": "When the data goes through the FFN, does it let the tokens talk to each other?"
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Consider the input shape. Is the FFN operating on individual vectors or a combined list?"
+      },
+      {
+        "role": "user",
+        "content": "I assume it mixes the context from all the previous words together."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Exactly. How does that limitation affect information exchange within the FFN block?"
+      },
+      {
+        "role": "user",
+        "content": "Wait, if it's just a single vector per token, it can't see the others."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Correct. Quick check: If a 1024-dim vector enters, what about it might change?"
+      },
+      {
+        "role": "user",
+        "content": "So it just transforms each token separately. Like, token A changes, but not because of B."
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0095",
+    "scenario_id": "S0095",
+    "topic_id": "T06",
+    "question": "Interesting. If you ran both on the same input, would they produce outputs with identical ranges and sums?",
+    "reference_answer": "Layer normalization normalizes features, while softmax produces a probability distribution.",
+    "student_level": "beginner",
+    "misconception_id": "M028",
+    "misconception": "Layer normalization and softmax perform the same operation.",
+    "scenario_type": "challenge_partial",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Interesting. If you ran both on the same input, would they produce outputs with identical ranges and sums?"
+      },
+      {
+        "role": "user",
+        "content": "I think LayerNorm and Softmax are basically the same operation, just with different names?"
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Yes, Softmax outputs probabilities summing to 1. LayerNorm centers and scales features without enforcing a sum-to-one constraint."
+      },
+      {
+        "role": "user",
+        "content": "Hmm, maybe Softmax sums to one? But LayerNorm just centers the data, right?"
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Correct. Now, if I apply LayerNorm to the vector [2, 4, 6], what is its mean?"
+      },
+      {
+        "role": "user",
+        "content": "Okay, so if my attention scores are [1, 2, 1], Softmax makes them add up to 1?"
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0096",
+    "scenario_id": "S0096",
+    "topic_id": "T06",
+    "question": "Interesting. What specific input does Layer Normalization receive in a transformer layer?",
+    "reference_answer": "Layer normalization normalizes features, while softmax produces a probability distribution.",
+    "student_level": "beginner",
+    "misconception_id": "M028",
+    "misconception": "Layer normalization and softmax perform the same operation.",
+    "scenario_type": "challenge_unresolved",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Interesting. What specific input does Layer Normalization receive in a transformer layer?"
+      },
+      {
+        "role": "user",
+        "content": "Layer norm and softmax are identical. Both just scale values to a standard range."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think upstream. LayerNorm sits before that. What vector does it actually normalize?"
+      },
+      {
+        "role": "user",
+        "content": "The pre-softmax scores. It turns them into probabilities, just like softmax does."
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "It normalizes the feature vector. Softmax operates over the sequence dimension. Same operation?"
+      },
+      {
+        "role": "user",
+        "content": "It normalizes the attention output. So it really is just another scaling step."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "If I pass a single feature vector to LayerNorm, what is the sum of outputs?"
+      },
+      {
+        "role": "user",
+        "content": "Yes, because both divide by the sum of inputs to create a distribution."
+      }
+    ],
+    "outcome": "unresolved"
+  },
+  {
+    "dialogue_id": "D0097",
+    "scenario_id": "S0097",
+    "topic_id": "T07",
+    "question": "Before we continue, what components do you believe are universally present in all Transformer architectures?",
+    "reference_answer": "Transformer architectures include encoder-only, decoder-only and encoder-decoder configurations.",
+    "student_level": "beginner",
+    "misconception_id": "M031",
+    "misconception": "Every Transformer contains both an encoder and a decoder.",
+    "scenario_type": "challenge_partial",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Before we continue, what components do you believe are universally present in all Transformer architectures?"
+      },
+      {
+        "role": "user",
+        "content": "I think every Transformer model must have both an encoder and a decoder."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Consider the hypothetical model 'TextGen-1'. It only produces next-word predictions. How should it be configured?"
+      },
+      {
+        "role": "user",
+        "content": "Right, the encoder processes input, and again the decoder generates output. Both are core, right?"
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Exactly. That specific setup is called decoder-only. Now, conversely, how would a 'SentimentClassifier' architecture likely be structured?"
+      },
+      {
+        "role": "user",
+        "content": "If it only predicts, maybe it lacks the encoder and keeps the decoder?"
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "In encoder-only setups, there is no independent decoder block; the final layer manages classification directly."
+      },
+      {
+        "role": "user",
+        "content": "It would be encoder-only. But wait, does a decoder still process the hidden states somehow in that setup?"
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0098",
+    "scenario_id": "S0098",
+    "topic_id": "T07",
+    "question": "That sounds standard. What specific input does the encoder stack process in BERT?",
+    "reference_answer": "Transformer architectures include encoder-only, decoder-only and encoder-decoder configurations.",
+    "student_level": "beginner",
+    "misconception_id": "M031",
+    "misconception": "Every Transformer contains both an encoder and a decoder.",
+    "scenario_type": "challenge_unresolved",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "That sounds standard. What specific input does the encoder stack process in BERT?"
+      },
+      {
+        "role": "user",
+        "content": "I know every Transformer needs an encoder stack followed by a decoder stack to function."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Interesting. If BERT lacks a decoder, how can it handle generation tasks?"
+      },
+      {
+        "role": "user",
+        "content": "It processes the text sequence to get contextual embeddings before the decoder works."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Think about attention mechanisms. Does BERT perform causal masking or full bidirectional masking?"
+      },
+      {
+        "role": "user",
+        "content": "It must use a lightweight decoder internally to generate the next token."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Let's check classification tasks. What does BERT output for a sentiment analysis query?"
+      },
+      {
+        "role": "user",
+        "content": "It uses causal masking in the encoder to build the output string sequentially."
+      }
+    ],
+    "outcome": "unresolved"
+  },
+  {
+    "dialogue_id": "D0099",
+    "scenario_id": "S0099",
+    "topic_id": "T07",
+    "question": "Before we dive in, how does the model generate the first word?",
+    "reference_answer": "Autoregressive generation produces tokens sequentially, conditioning on previously generated tokens.",
+    "student_level": "beginner",
+    "misconception_id": "M033",
+    "misconception": "Autoregressive Transformers generate an entire response in one step.",
+    "scenario_type": "challenge_partial",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Before we dive in, how does the model generate the first word?"
+      },
+      {
+        "role": "user",
+        "content": "So, the Transformer predicts the whole sentence in one go?"
+      },
+      {
+        "role": "assistant",
+        "action": "EXPLAIN",
+        "content": "Right. After that, does it predict the rest simultaneously?"
+      },
+      {
+        "role": "user",
+        "content": "Hmm, it sees the prompt to start?"
+      },
+      {
+        "role": "assistant",
+        "action": "CORRECT",
+        "content": "Correct. It adds each token to the context for the next step."
+      },
+      {
+        "role": "user",
+        "content": "No, I think it goes one by one."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "Exactly. Now, if the input is just 'hi', what is the first generated token?"
+      },
+      {
+        "role": "user",
+        "content": "So for 'a b c', it predicts 'a', then uses 'a' to predict 'b'?"
+      }
+    ],
+    "outcome": "partially_resolved"
+  },
+  {
+    "dialogue_id": "D0100",
+    "scenario_id": "S0100",
+    "topic_id": "T07",
+    "question": "Interesting. If it outputs instantaneously, why do large models show text character-by-character in chatbots?",
+    "reference_answer": "Autoregressive generation produces tokens sequentially, conditioning on previously generated tokens.",
+    "student_level": "beginner",
+    "misconception_id": "M033",
+    "misconception": "Autoregressive Transformers generate an entire response in one step.",
+    "scenario_type": "challenge_unresolved",
+    "source": "qwen/qwen3.8-27b",
+    "messages": [
+      {
+        "role": "assistant",
+        "action": "ASSESS",
+        "content": "Interesting. If it outputs instantaneously, why do large models show text character-by-character in chatbots?"
+      },
+      {
+        "role": "user",
+        "content": "I know autoregressive Transformers scan the whole prompt instantly and output the full answer in one step."
+      },
+      {
+        "role": "assistant",
+        "action": "PROBE",
+        "content": "Consider a hypothetical tokenizer. If token A depends on token B, how is token A's probability calculated?"
+      },
+      {
+        "role": "user",
+        "content": "That's just a streaming visualization delay. The GPU computes the final string in a single batch operation."
+      },
+      {
+        "role": "assistant",
+        "action": "HINT",
+        "content": "Actually, autoregressive models condition on history. Let's test this. Describe generating 'The cat sat' sequentially."
+      },
+      {
+        "role": "user",
+        "content": "The neural network uses vector arithmetic on the entire sentence to infer all simultaneous probabilities at once."
+      },
+      {
+        "role": "assistant",
+        "action": "VERIFY",
+        "content": "That still suggests simultaneous generation. Autoregression strictly requires prior tokens as inputs for subsequent ones."
+      },
+      {
+        "role": "user",
+        "content": "It outputs 'The cat sat' directly without needing any previous tokens as mathematical inputs."
+      }
+    ],
+    "outcome": "unresolved"
+  }
+]

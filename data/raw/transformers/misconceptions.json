@@ -1,0 +1,212 @@
+{
+  "T01": {
+    "name": "Tokenization",
+    "misconceptions": [
+      {
+        "id": "M001",
+        "misconception": "Each word is always exactly one token.",
+        "correct_concept": "A token can represent a word, subword, character, punctuation or special symbol."
+      },
+      {
+        "id": "M002",
+        "misconception": "All language models use the same tokenizer.",
+        "correct_concept": "Different models can use different tokenization algorithms and vocabularies."
+      },
+      {
+        "id": "M003",
+        "misconception": "Tokenization creates semantic vectors.",
+        "correct_concept": "Tokenization converts text into token IDs. Embedding layers convert those IDs into vectors."
+      },
+      {
+        "id": "M004",
+        "misconception": "Every possible word must exist in the tokenizer vocabulary.",
+        "correct_concept": "Subword tokenizers can represent unfamiliar words using smaller vocabulary units."
+      },
+      {
+        "id": "M005",
+        "misconception": "Token IDs indicate how similar words are.",
+        "correct_concept": "Token IDs are vocabulary indices and do not inherently encode semantic similarity."
+      }
+    ]
+  },
+  "T02": {
+    "name": "Embeddings",
+    "misconceptions": [
+      {
+        "id": "M006",
+        "misconception": "An embedding is just a token ID.",
+        "correct_concept": "An embedding is a multidimensional numerical vector associated with a token."
+      },
+      {
+        "id": "M007",
+        "misconception": "Embedding values are manually assigned.",
+        "correct_concept": "Embedding parameters are generally learned during model training."
+      },
+      {
+        "id": "M008",
+        "misconception": "A token has the same representation throughout the Transformer.",
+        "correct_concept": "Initial token embeddings are transformed into contextual representations across layers."
+      },
+      {
+        "id": "M009",
+        "misconception": "Each embedding dimension represents a specific human-readable feature.",
+        "correct_concept": "Embedding dimensions generally form distributed representations without fixed human-readable meanings."
+      },
+      {
+        "id": "M010",
+        "misconception": "Similar embeddings guarantee identical meanings.",
+        "correct_concept": "Embedding similarity can indicate relatedness but does not guarantee semantic equivalence."
+      }
+    ]
+  },
+  "T03": {
+    "name": "Positional Encoding",
+    "misconceptions": [
+      {
+        "id": "M011",
+        "misconception": "Self-attention inherently understands token order.",
+        "correct_concept": "Transformers need mechanisms that supply positional information, such as positional embeddings or rotary embeddings."
+      },
+      {
+        "id": "M012",
+        "misconception": "Positional encoding represents the meaning of a word.",
+        "correct_concept": "Positional information represents token position or relative relationships between positions."
+      },
+      {
+        "id": "M013",
+        "misconception": "All Transformers use sinusoidal positional encoding.",
+        "correct_concept": "Transformers can use sinusoidal, learned, rotary and other positional mechanisms."
+      },
+      {
+        "id": "M014",
+        "misconception": "Positional encoding is applied before tokenization.",
+        "correct_concept": "Positional information is incorporated into token representations or attention calculations."
+      },
+      {
+        "id": "M015",
+        "misconception": "Positional encoding removes context length limitations.",
+        "correct_concept": "Positional mechanisms do not eliminate architectural, training or computational context limits."
+      }
+    ]
+  },
+  "T04": {
+    "name": "Self-Attention",
+    "misconceptions": [
+      {
+        "id": "M016",
+        "misconception": "Self-attention only considers the immediately preceding token.",
+        "correct_concept": "Self-attention can consider distant tokens permitted by the attention mask."
+      },
+      {
+        "id": "M017",
+        "misconception": "Queries, keys and values are identical.",
+        "correct_concept": "Queries, keys and values are generally produced using different learned projections."
+      },
+      {
+        "id": "M018",
+        "misconception": "Attention weights are fixed after training.",
+        "correct_concept": "Attention weights are calculated dynamically from the current input representations."
+      },
+      {
+        "id": "M019",
+        "misconception": "Softmax selects only the most relevant token.",
+        "correct_concept": "Softmax produces a normalized distribution of attention weights over permitted tokens."
+      },
+      {
+        "id": "M020",
+        "misconception": "Self-attention always allows tokens to access future tokens.",
+        "correct_concept": "Causal attention masks prevent access to future tokens."
+      }
+    ]
+  },
+  "T05": {
+    "name": "Multi-Head Attention",
+    "misconceptions": [
+      {
+        "id": "M021",
+        "misconception": "All attention heads learn identical relationships.",
+        "correct_concept": "Different learned projections allow heads to capture different relationships."
+      },
+      {
+        "id": "M022",
+        "misconception": "Attention heads execute sequentially.",
+        "correct_concept": "Attention heads within a layer can be computed in parallel."
+      },
+      {
+        "id": "M023",
+        "misconception": "Each attention head processes a different sentence.",
+        "correct_concept": "Attention heads process representations of the same input sequence through different projections."
+      },
+      {
+        "id": "M024",
+        "misconception": "Increasing the number of heads always improves performance.",
+        "correct_concept": "Model performance depends on multiple architectural and training choices, including head dimensions."
+      },
+      {
+        "id": "M025",
+        "misconception": "Multi-head attention returns one independent final output per head.",
+        "correct_concept": "Head outputs are typically concatenated and combined using an output projection."
+      }
+    ]
+  },
+  "T06": {
+    "name": "Transformer Blocks",
+    "misconceptions": [
+      {
+        "id": "M026",
+        "misconception": "The standard feed-forward network exchanges information between tokens.",
+        "correct_concept": "The standard Transformer feed-forward network processes each token representation independently."
+      },
+      {
+        "id": "M027",
+        "misconception": "Residual connections introduce additional learned parameters.",
+        "correct_concept": "Standard residual connections add a sublayer's input to its output without introducing learned parameters."
+      },
+      {
+        "id": "M028",
+        "misconception": "Layer normalization and softmax perform the same operation.",
+        "correct_concept": "Layer normalization normalizes features, while softmax produces a probability distribution."
+      },
+      {
+        "id": "M029",
+        "misconception": "Every Transformer layer shares the same weights.",
+        "correct_concept": "Transformer layers generally have separate learned parameters, although weight-sharing architectures exist."
+      },
+      {
+        "id": "M030",
+        "misconception": "A Transformer block consists only of attention.",
+        "correct_concept": "Typical Transformer blocks also contain feed-forward networks, normalization and residual connections."
+      }
+    ]
+  },
+  "T07": {
+    "name": "Transformer Architecture",
+    "misconceptions": [
+      {
+        "id": "M031",
+        "misconception": "Every Transformer contains both an encoder and a decoder.",
+        "correct_concept": "Transformer architectures include encoder-only, decoder-only and encoder-decoder configurations."
+      },
+      {
+        "id": "M032",
+        "misconception": "Encoders and decoders always use identical attention masks.",
+        "correct_concept": "Standard encoders use bidirectional attention, while autoregressive decoders use causal self-attention."
+      },
+      {
+        "id": "M033",
+        "misconception": "Autoregressive Transformers generate an entire response in one step.",
+        "correct_concept": "Autoregressive generation produces tokens sequentially, conditioning on previously generated tokens."
+      },
+      {
+        "id": "M034",
+        "misconception": "Transformers are recurrent neural networks.",
+        "correct_concept": "Transformers rely primarily on attention and feed-forward operations rather than recurrent hidden-state transitions."
+      },
+      {
+        "id": "M035",
+        "misconception": "Pretraining and fine-tuning are the same process.",
+        "correct_concept": "Pretraining develops general capabilities, while fine-tuning adapts a pretrained model to particular tasks or behaviours."
+      }
+    ]
+  }
+}
